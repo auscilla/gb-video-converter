@@ -1,0 +1,1886 @@
+ASxxxx Linker V03.00/V05.40 + sdld,  page 1.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000000  .__.ABS.                           mul
+     00000000  _rMBC7_SRAM_ENABLE_1               
+     00000000  _rRAMG                             
+     00000000  l__BASE                         
+     00000000  l__BSS                          
+     00000000  l__CABS                         
+     00000000  l__CODE_0                       
+     00000000  l__DABS                         
+     00000000  l__HEADER                       
+     00000000  l__HEADER_TIM                   
+     00000000  l__HEAP                         
+     00000000  l__HEAP_END                     
+     00000000  l__INITIALIZED                  
+     00000000  l__INITIALIZER                  
+     00000000  l__LIT                          
+     00000000  s__CABS                         
+     00000000  s__DABS                         
+     00000000  s__HEADER                       
+     00000000  s__HEADER0                      
+     00000000  s__HEADER1                      
+     00000000  s__HEADER10                     
+     00000000  s__HEADER11                     
+     00000000  s__HEADER2                      
+     00000000  s__HEADER3                      
+     00000000  s__HEADER4                      
+     00000000  s__HEADER5                      
+     00000000  s__HEADER6                      
+     00000000  s__HEADER7                      
+     00000000  s__HEADER8                      
+     00000000  s__HEADER9                      
+     00000000  s__HEADER_TIM                   
+     00000000  s__HEADER_TIM0                  
+     00000000  s__HEADERa                      
+     00000000  s__HEADERb                      
+     00000000  s__HEADERc                      
+     00000000  s__HEADERd                      
+     00000000  s__HEADERe                      
+     00000000  s__HEADERf                      
+     00000001  l__GSFINAL                      
+     00000001  l__HEADER0                      
+     00000001  l__HEADER5                      
+     00000001  l__HEADERa                      
+     00000001  l__HEADERb                      
+     00000001  l__HEADERc                      
+     00000001  l__HEADERe                      
+     00000001  l__HEADERf                      
+     00000002  l__HEADER10                     
+     00000002  l__HEADER6                      
+     00000002  l__HEADERd                      
+     00000003  l__HEADER9                      
+ASxxxx Linker V03.00/V05.40 + sdld,  page 2.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000005  l__HEADER1                      
+     00000006  l__HEADER8                      
+     00000007  l__HEADER2                      
+     00000008  l__HEADER3                      
+     00000008  l__HEADER_TIM0                  
+     0000000C  l__GSINIT                       
+     00000013  l__HRAM                         
+     00000030  l__HEADER7                      
+     00000060  l__HEADER4                      
+     00000090  l__DATA                         
+     000000AB  l__HEADER11                     
+     00000167  l__HOME                         
+     00000200  s__CODE                         
+     0000074B  l__CODE                         
+     0000094B  s__HOME                         
+     00000AB2  s__BASE                         
+     00000AB2  s__CODE_0                       
+     00000AB2  s__GSINIT                       
+     00000AB2  s__INITIALIZER                  
+     00000AB2  s__LIT                          
+     00000ABE  s__GSFINAL                      
+     00002000  _rROMB0                            
+     00003000  _rROMB1                            
+     00004000  _rMBC7_SRAM_ENABLE_2               
+     00004000  _rRAMB                             
+     00008000  __VRAM                             
+     00008000  __VRAM8000                         
+     00008800  __VRAM8800                         
+     00009000  __VRAM9000                         
+     00009800  __SCRN0                            
+     00009C00  __SCRN1                            
+     0000A000  __SRAM                             
+     0000A000  _rMBC7_LATCH_1                     
+     0000A010  _rMBC7_LATCH_2                     
+     0000A020  _rMBC7_ACCEL_X_LO                  
+     0000A030  _rMBC7_ACCEL_X_HI                  
+     0000A040  _rMBC7_ACCEL_Y_LO                  
+     0000A050  _rMBC7_ACCEL_Y_HI                  
+     0000C000  __RAM                              
+     0000C000  _shadow_OAM                     
+     0000C0A0  s__DATA                         
+     0000C130  s__BSS                          
+     0000C130  s__HEAP                         
+     0000C130  s__HEAP_END                     
+     0000C130  s__INITIALIZED                  
+     0000D000  __RAMBANK                          
+     0000E000  .STACK                          
+     0000FE00  __OAMRAM                           
+     0000FF00  _P1_REG                            
+     0000FF00  __IO                               
+     0000FF01  _SB_REG                            
+ASxxxx Linker V03.00/V05.40 + sdld,  page 3.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000FF02  _SC_REG                            
+     0000FF04  _DIV_REG                           
+     0000FF05  _TIMA_REG                          
+     0000FF06  _TMA_REG                           
+     0000FF07  _TAC_REG                           
+     0000FF0F  _IF_REG                            
+     0000FF10  _NR10_REG                          
+     0000FF11  _NR11_REG                          
+     0000FF12  _NR12_REG                          
+     0000FF13  _NR13_REG                          
+     0000FF14  _NR14_REG                          
+     0000FF16  _NR21_REG                          
+     0000FF17  _NR22_REG                          
+     0000FF18  _NR23_REG                          
+     0000FF19  _NR24_REG                          
+     0000FF1A  _NR30_REG                          
+     0000FF1B  _NR31_REG                          
+     0000FF1C  _NR32_REG                          
+     0000FF1D  _NR33_REG                          
+     0000FF1E  _NR34_REG                          
+     0000FF20  _NR41_REG                          
+     0000FF21  _NR42_REG                          
+     0000FF22  _NR43_REG                          
+     0000FF23  _NR44_REG                          
+     0000FF24  _NR50_REG                          
+     0000FF25  _NR51_REG                          
+     0000FF26  _NR52_REG                          
+     0000FF30  _AUD3WAVE                          
+     0000FF30  _PCM_SAMPLE                        
+     0000FF30  __AUD3WAVERAM                      
+     0000FF40  _LCDC_REG                          
+     0000FF41  _STAT_REG                          
+     0000FF42  _SCY_REG                           
+     0000FF43  _SCX_REG                           
+     0000FF44  _LY_REG                            
+     0000FF45  _LYC_REG                           
+     0000FF46  _DMA_REG                           
+     0000FF47  _BGP_REG                           
+     0000FF48  _OBP0_REG                          
+     0000FF49  _OBP1_REG                          
+     0000FF4A  _WY_REG                            
+     0000FF4B  _WX_REG                            
+     0000FF4D  _KEY1_REG                          
+     0000FF4F  _VBK_REG                           
+     0000FF51  _HDMA1_REG                         
+     0000FF52  _HDMA2_REG                         
+     0000FF53  _HDMA3_REG                         
+     0000FF54  _HDMA4_REG                         
+     0000FF55  _HDMA5_REG                         
+     0000FF56  _RP_REG                            
+     0000FF68  _BCPS_REG                          
+ASxxxx Linker V03.00/V05.40 + sdld,  page 4.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000FF69  _BCPD_REG                          
+     0000FF6A  _OCPS_REG                          
+     0000FF6B  _OCPD_REG                          
+     0000FF70  _SVBK_REG                          
+     0000FF76  _PCM12_REG                         
+     0000FF77  _PCM34_REG                         
+     0000FF80  __HRAM                             
+     0000FF80  s__HRAM                         
+     0000FFFF  _IE_REG                            
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 5.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000200  A$lcc27318590$163                  player
+     00000200  C$player.c$39$0_0$147              player
+     00000200  Fplayer$setbank$0$0                player
+     00000201  A$lcc27318590$164                  player
+     00000202  A$lcc27318590$168                  player
+     00000202  C$player.c$40$1_0$147              player
+     00000203  A$lcc27318590$169                  player
+     00000206  A$lcc27318590$170                  player
+     00000207  A$lcc27318590$171                  player
+     00000208  A$lcc27318590$172                  player
+     00000209  A$lcc27318590$173                  player
+     0000020A  A$lcc27318590$174                  player
+     0000020D  A$lcc27318590$175                  player
+     0000020E  A$lcc27318590$176                  player
+     00000210  A$lcc27318590$177                  player
+     00000211  A$lcc27318590$178                  player
+     00000212  A$lcc27318590$186                  player
+     00000212  C$player.c$41$2_0$147              player
+     00000212  XFplayer$setbank$0$0               player
+     00000213  A$lcc27318590$199                  player
+     00000213  C$player.c$44$2_0$150              player
+     00000213  C$player.c$94$1_0$150              player
+     00000213  Fplayer$gbv_copy8$0$0              player
+     00000216  A$lcc27318590$200                  player
+     00000217  A$lcc27318590$201                  player
+     00000218  A$lcc27318590$202                  player
+     00000219  A$lcc27318590$203                  player
+     0000021C  A$lcc27318590$204                  player
+     0000021D  A$lcc27318590$205                  player
+     0000021E  A$lcc27318590$206                  player
+     0000021F  A$lcc27318590$207                  player
+     00000222  A$lcc27318590$208                  player
+     00000223  A$lcc27318590$209                  player
+     00000224  A$lcc27318590$210                  player
+     00000225  A$lcc27318590$211                  player
+     00000226  A$lcc27318590$212                  player
+     00000227  A$lcc27318590$213                  player
+     00000229  A$lcc27318590$215                  player
+     0000022A  A$lcc27318590$217                  player
+     0000022C  A$lcc27318590$218                  player
+     0000022E  A$lcc27318590$219                  player
+     00000230  A$lcc27318590$220                  player
+     00000232  A$lcc27318590$221                  player
+     00000234  A$lcc27318590$222                  player
+     00000236  A$lcc27318590$224                  player
+     00000238  A$lcc27318590$225                  player
+     0000023A  A$lcc27318590$226                  player
+     00000254  A$lcc27318590$233                  player
+     00000255  A$lcc27318590$235                  player
+     00000256  A$lcc27318590$236                  player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 6.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000258  A$lcc27318590$237                  player
+     00000259  A$lcc27318590$238                  player
+     0000025B  A$lcc27318590$239                  player
+     0000025C  A$lcc27318590$241                  player
+     0000025E  A$lcc27318590$242                  player
+     00000260  A$lcc27318590$243                  player
+     00000262  A$lcc27318590$244                  player
+     00000264  A$lcc27318590$245                  player
+     00000266  A$lcc27318590$246                  player
+     00000268  A$lcc27318590$262                  player
+     00000268  C$player.c$112$1_0$152             player
+     00000268  C$player.c$95$1_0$150              player
+     00000268  C$player.c$97$1_0$152              player
+     00000268  Fplayer$load_pal$0$0               player
+     0000026A  A$lcc27318590$263                  player
+     0000026C  A$lcc27318590$264                  player
+     0000026F  A$lcc27318590$265                  player
+     00000271  A$lcc27318590$266                  player
+     0000027B  A$lcc27318590$272                  player
+     0000027C  A$lcc27318590$273                  player
+     0000027E  A$lcc27318590$274                  player
+     0000027F  A$lcc27318590$290                  player
+     0000027F  C$player.c$113$1_0$152             player
+     0000027F  C$player.c$115$1_0$154             player
+     0000027F  C$player.c$116$1_0$154             player
+     0000027F  Fplayer$vbl$0$0                    player
+     00000282  A$lcc27318590$291                  player
+     00000283  A$lcc27318590$292                  player
+     00000286  A$lcc27318590$293                  player
+     00000287  A$lcc27318590$294                  player
+     00000288  A$lcc27318590$295                  player
+     00000289  A$lcc27318590$296                  player
+     0000028A  A$lcc27318590$297                  player
+     0000028B  A$lcc27318590$298                  player
+     0000028C  A$lcc27318590$302                  player
+     0000028C  C$player.c$117$2_0$155             player
+     0000028F  A$lcc27318590$303                  player
+     00000290  A$lcc27318590$304                  player
+     00000291  A$lcc27318590$305                  player
+     00000294  A$lcc27318590$306                  player
+     00000297  A$lcc27318590$307                  player
+     00000298  A$lcc27318590$308                  player
+     00000299  A$lcc27318590$309                  player
+     0000029C  A$lcc27318590$310                  player
+     0000029F  A$lcc27318590$311                  player
+     000002A0  A$lcc27318590$312                  player
+     000002A1  A$lcc27318590$313                  player
+     000002A4  A$lcc27318590$314                  player
+     000002A5  A$lcc27318590$315                  player
+     000002A6  A$lcc27318590$316                  player
+     000002A7  A$lcc27318590$317                  player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 7.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000002A8  A$lcc27318590$318                  player
+     000002A9  A$lcc27318590$319                  player
+     000002AA  A$lcc27318590$323                  player
+     000002AA  C$player.c$118$4_0$157             player
+     000002AD  A$lcc27318590$324                  player
+     000002AF  A$lcc27318590$325                  player
+     000002B1  A$lcc27318590$326                  player
+     000002B3  A$lcc27318590$327                  player
+     000002B5  A$lcc27318590$328                  player
+     000002B7  A$lcc27318590$329                  player
+     000002B9  A$lcc27318590$334                  player
+     000002B9  C$player.c$119$4_0$157             player
+     000002BB  A$lcc27318590$335                  player
+     000002BD  A$lcc27318590$336                  player
+     000002BF  A$lcc27318590$341                  player
+     000002BF  C$player.c$120$4_0$158             player
+     000002C2  A$lcc27318590$342                  player
+     000002C3  A$lcc27318590$343                  player
+     000002C5  A$lcc27318590$344                  player
+     000002C8  A$lcc27318590$345                  player
+     000002C9  A$lcc27318590$346                  player
+     000002CB  A$lcc27318590$347                  player
+     000002CE  A$lcc27318590$352                  player
+     000002CE  C$player.c$121$3_0$156             player
+     000002CF  A$lcc27318590$353                  player
+     000002D2  A$lcc27318590$357                  player
+     000002D2  C$player.c$122$3_0$156             player
+     000002D5  A$lcc27318590$358                  player
+     000002D6  A$lcc27318590$359                  player
+     000002D9  A$lcc27318590$360                  player
+     000002DA  A$lcc27318590$361                  player
+     000002DB  A$lcc27318590$362                  player
+     000002DC  A$lcc27318590$363                  player
+     000002DD  A$lcc27318590$364                  player
+     000002DE  A$lcc27318590$365                  player
+     000002DF  A$lcc27318590$369                  player
+     000002DF  C$player.c$123$3_0$156             player
+     000002E2  A$lcc27318590$370                  player
+     000002E5  A$lcc27318590$371                  player
+     000002E8  A$lcc27318590$372                  player
+     000002EB  A$lcc27318590$376                  player
+     000002EB  C$player.c$124$4_0$159             player
+     000002EE  A$lcc27318590$377                  player
+     000002EF  A$lcc27318590$378                  player
+     000002F0  A$lcc27318590$379                  player
+     000002F1  A$lcc27318590$383                  player
+     000002F1  C$player.c$125$5_0$160             player
+     000002F3  A$lcc27318590$384                  player
+     000002F6  A$lcc27318590$385                  player
+     000002F9  A$lcc27318590$386                  player
+     000002FC  A$lcc27318590$387                  player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 8.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000002FF  A$lcc27318590$391                  player
+     000002FF  C$player.c$126$6_0$161             player
+     00000302  A$lcc27318590$392                  player
+     00000303  A$lcc27318590$393                  player
+     00000304  A$lcc27318590$394                  player
+     00000307  A$lcc27318590$395                  player
+     0000030A  A$lcc27318590$396                  player
+     0000030D  A$lcc27318590$397                  player
+     00000310  A$lcc27318590$398                  player
+     00000313  A$lcc27318590$399                  player
+     00000316  A$lcc27318590$400                  player
+     00000319  A$lcc27318590$401                  player
+     0000031C  A$lcc27318590$402                  player
+     0000031F  A$lcc27318590$403                  player
+     00000320  A$lcc27318590$404                  player
+     00000321  A$lcc27318590$405                  player
+     00000324  A$lcc27318590$406                  player
+     00000325  A$lcc27318590$407                  player
+     00000326  A$lcc27318590$408                  player
+     00000327  A$lcc27318590$409                  player
+     00000328  A$lcc27318590$410                  player
+     00000329  A$lcc27318590$411                  player
+     0000032A  A$lcc27318590$412                  player
+     0000032B  A$lcc27318590$413                  player
+     0000032C  A$lcc27318590$414                  player
+     0000032D  A$lcc27318590$415                  player
+     0000032E  A$lcc27318590$416                  player
+     0000032F  A$lcc27318590$424                  player
+     0000032F  C$player.c$129$2_0$154             player
+     0000032F  XFplayer$vbl$0$0                   player
+     00000330  A$lcc27318590$434                  player
+     00000330  C$player.c$131$2_0$164             player
+     00000330  Fplayer$tim$0$0                    player
+     00000332  A$lcc27318590$438                  player
+     00000332  C$player.c$133$2_0$165             player
+     00000335  A$lcc27318590$439                  player
+     00000336  A$lcc27318590$440                  player
+     00000337  A$lcc27318590$441                  player
+     00000338  A$lcc27318590$442                  player
+     00000339  A$lcc27318590$443                  player
+     0000033A  A$lcc27318590$444                  player
+     0000033B  A$lcc27318590$445                  player
+     0000033E  A$lcc27318590$449                  player
+     0000033E  C$player.c$134$1_0$164             player
+     00000341  A$lcc27318590$450                  player
+     00000342  A$lcc27318590$451                  player
+     00000343  A$lcc27318590$452                  player
+     00000345  A$lcc27318590$453                  player
+     00000346  A$lcc27318590$454                  player
+     00000347  A$lcc27318590$455                  player
+     00000348  A$lcc27318590$456                  player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 9.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000349  A$lcc27318590$457                  player
+     0000034A  A$lcc27318590$458                  player
+     0000034B  A$lcc27318590$459                  player
+     0000034C  A$lcc27318590$460                  player
+     0000034D  A$lcc27318590$461                  player
+     0000034E  A$lcc27318590$462                  player
+     0000034F  A$lcc27318590$463                  player
+     00000350  A$lcc27318590$464                  player
+     00000351  A$lcc27318590$465                  player
+     00000352  A$lcc27318590$466                  player
+     00000353  A$lcc27318590$467                  player
+     00000355  A$lcc27318590$468                  player
+     00000356  A$lcc27318590$469                  player
+     00000357  A$lcc27318590$470                  player
+     00000359  A$lcc27318590$471                  player
+     0000035A  A$lcc27318590$472                  player
+     0000035D  A$lcc27318590$473                  player
+     0000035E  A$lcc27318590$474                  player
+     0000035F  A$lcc27318590$475                  player
+     00000361  A$lcc27318590$476                  player
+     00000362  A$lcc27318590$477                  player
+     00000363  A$lcc27318590$478                  player
+     00000364  A$lcc27318590$479                  player
+     00000365  A$lcc27318590$480                  player
+     00000366  A$lcc27318590$481                  player
+     00000368  A$lcc27318590$482                  player
+     00000369  A$lcc27318590$483                  player
+     0000036A  A$lcc27318590$484                  player
+     0000036C  A$lcc27318590$485                  player
+     0000036F  A$lcc27318590$486                  player
+     00000370  A$lcc27318590$487                  player
+     00000371  A$lcc27318590$491                  player
+     00000371  C$player.c$135$1_0$164             player
+     00000374  A$lcc27318590$492                  player
+     00000377  A$lcc27318590$493                  player
+     00000378  A$lcc27318590$494                  player
+     0000037B  A$lcc27318590$495                  player
+     0000037D  A$lcc27318590$496                  player
+     0000037E  A$lcc27318590$500                  player
+     0000037E  C$player.c$136$1_0$164             player
+     00000381  A$lcc27318590$501                  player
+     00000382  A$lcc27318590$502                  player
+     00000385  A$lcc27318590$503                  player
+     00000386  A$lcc27318590$507                  player
+     00000386  C$player.c$137$1_0$164             player
+     00000387  A$lcc27318590$508                  player
+     00000389  A$lcc27318590$512                  player
+     00000389  C$player.c$140$2_0$166             player
+     0000038A  A$lcc27318590$513                  player
+     0000038C  A$lcc27318590$514                  player
+     0000038D  A$lcc27318590$515                  player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 10.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000038E  A$lcc27318590$516                  player
+     0000038F  A$lcc27318590$517                  player
+     00000390  A$lcc27318590$518                  player
+     00000392  A$lcc27318590$519                  player
+     00000393  A$lcc27318590$520                  player
+     00000394  A$lcc27318590$521                  player
+     00000395  A$lcc27318590$522                  player
+     00000396  A$lcc27318590$523                  player
+     00000397  A$lcc27318590$524                  player
+     00000399  A$lcc27318590$525                  player
+     0000039A  A$lcc27318590$526                  player
+     0000039B  A$lcc27318590$527                  player
+     0000039C  A$lcc27318590$528                  player
+     0000039D  A$lcc27318590$529                  player
+     0000039E  A$lcc27318590$530                  player
+     0000039F  A$lcc27318590$531                  player
+     000003A1  A$lcc27318590$532                  player
+     000003A4  A$lcc27318590$533                  player
+     000003A5  A$lcc27318590$534                  player
+     000003A6  A$lcc27318590$535                  player
+     000003A8  A$lcc27318590$536                  player
+     000003AB  A$lcc27318590$537                  player
+     000003AC  A$lcc27318590$538                  player
+     000003AD  A$lcc27318590$539                  player
+     000003AF  A$lcc27318590$540                  player
+     000003B2  A$lcc27318590$541                  player
+     000003B3  A$lcc27318590$542                  player
+     000003B4  A$lcc27318590$543                  player
+     000003B6  A$lcc27318590$544                  player
+     000003B9  A$lcc27318590$545                  player
+     000003BA  A$lcc27318590$546                  player
+     000003BB  A$lcc27318590$547                  player
+     000003BD  A$lcc27318590$551                  player
+     000003BD  C$player.c$141$2_0$166             player
+     000003C0  A$lcc27318590$552                  player
+     000003C1  A$lcc27318590$553                  player
+     000003C2  A$lcc27318590$554                  player
+     000003C4  A$lcc27318590$555                  player
+     000003C7  A$lcc27318590$556                  player
+     000003C8  A$lcc27318590$557                  player
+     000003C9  A$lcc27318590$558                  player
+     000003CB  A$lcc27318590$559                  player
+     000003CE  A$lcc27318590$560                  player
+     000003CF  A$lcc27318590$561                  player
+     000003D0  A$lcc27318590$562                  player
+     000003D2  A$lcc27318590$563                  player
+     000003D5  A$lcc27318590$564                  player
+     000003D6  A$lcc27318590$565                  player
+     000003D7  A$lcc27318590$566                  player
+     000003D9  A$lcc27318590$567                  player
+     000003DC  A$lcc27318590$568                  player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 11.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000003DD  A$lcc27318590$569                  player
+     000003DE  A$lcc27318590$570                  player
+     000003E0  A$lcc27318590$571                  player
+     000003E3  A$lcc27318590$572                  player
+     000003E4  A$lcc27318590$573                  player
+     000003E5  A$lcc27318590$574                  player
+     000003E7  A$lcc27318590$575                  player
+     000003EA  A$lcc27318590$576                  player
+     000003EB  A$lcc27318590$577                  player
+     000003EC  A$lcc27318590$578                  player
+     000003EE  A$lcc27318590$579                  player
+     000003F1  A$lcc27318590$580                  player
+     000003F2  A$lcc27318590$581                  player
+     000003F3  A$lcc27318590$582                  player
+     000003F5  A$lcc27318590$586                  player
+     000003F5  C$player.c$143$1_0$164             player
+     000003F7  A$lcc27318590$587                  player
+     000003F9  A$lcc27318590$588                  player
+     000003FB  A$lcc27318590$589                  player
+     000003FD  A$lcc27318590$590                  player
+     000003FF  A$lcc27318590$591                  player
+     00000401  A$lcc27318590$592                  player
+     00000402  A$lcc27318590$593                  player
+     00000404  A$lcc27318590$594                  player
+     00000406  A$lcc27318590$595                  player
+     00000408  A$lcc27318590$599                  player
+     00000408  C$player.c$144$1_0$164             player
+     0000040B  A$lcc27318590$600                  player
+     0000040C  A$lcc27318590$601                  player
+     0000040D  A$lcc27318590$602                  player
+     0000040E  A$lcc27318590$606                  player
+     0000040E  C$player.c$145$2_0$167             player
+     0000040F  A$lcc27318590$607                  player
+     00000410  A$lcc27318590$608                  player
+     00000411  A$lcc27318590$609                  player
+     00000412  A$lcc27318590$610                  player
+     00000414  A$lcc27318590$611                  player
+     00000415  A$lcc27318590$612                  player
+     00000417  A$lcc27318590$613                  player
+     00000419  A$lcc27318590$614                  player
+     0000041C  A$lcc27318590$615                  player
+     0000041F  A$lcc27318590$616                  player
+     00000420  A$lcc27318590$617                  player
+     00000423  A$lcc27318590$618                  player
+     00000424  A$lcc27318590$619                  player
+     00000425  A$lcc27318590$620                  player
+     00000426  A$lcc27318590$621                  player
+     00000427  A$lcc27318590$622                  player
+     00000428  A$lcc27318590$623                  player
+     00000429  A$lcc27318590$628                  player
+     00000429  C$player.c$146$1_0$164             player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 12.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000042C  A$lcc27318590$629                  player
+     0000042D  A$lcc27318590$630                  player
+     0000042E  A$lcc27318590$631                  player
+     0000042F  A$lcc27318590$635                  player
+     0000042F  C$player.c$147$1_0$164             player
+     00000432  A$lcc27318590$636                  player
+     00000435  A$lcc27318590$637                  player
+     00000436  A$lcc27318590$638                  player
+     00000439  A$lcc27318590$639                  player
+     0000043B  A$lcc27318590$640                  player
+     0000043C  A$lcc27318590$645                  player
+     0000043E  A$lcc27318590$650                  player
+     0000043E  C$player.c$148$1_0$164             player
+     0000043E  XFplayer$tim$0$0                   player
+     0000043F  A$lcc27318590$660                  player
+     0000043F  Fplayer$sched$0$0                  player
+     00000440  A$lcc27318590$661                  player
+     00000441  A$lcc27318590$662                  player
+     00000444  A$lcc27318590$663                  player
+     00000447  A$lcc27318590$664                  player
+     00000448  A$lcc27318590$665                  player
+     0000044B  A$lcc27318590$666                  player
+     0000044C  A$lcc27318590$667                  player
+     0000044D  A$lcc27318590$668                  player
+     00000450  A$lcc27318590$669                  player
+     00000451  A$lcc27318590$670                  player
+     00000454  A$lcc27318590$671                  player
+     00000455  A$lcc27318590$672                  player
+     00000456  A$lcc27318590$673                  player
+     00000459  A$lcc27318590$674                  player
+     0000045A  A$lcc27318590$675                  player
+     0000045B  A$lcc27318590$676                  player
+     0000045C  A$lcc27318590$677                  player
+     0000045D  A$lcc27318590$678                  player
+     0000045E  A$lcc27318590$679                  player
+     00000460  A$lcc27318590$680                  player
+     00000461  A$lcc27318590$681                  player
+     00000463  A$lcc27318590$682                  player
+     00000464  A$lcc27318590$683                  player
+     00000465  A$lcc27318590$684                  player
+     00000466  A$lcc27318590$685                  player
+     00000467  A$lcc27318590$686                  player
+     00000468  A$lcc27318590$687                  player
+     0000046A  A$lcc27318590$688                  player
+     0000046B  A$lcc27318590$689                  player
+     0000046C  A$lcc27318590$690                  player
+     0000046E  A$lcc27318590$691                  player
+     0000046F  A$lcc27318590$692                  player
+     00000470  A$lcc27318590$697                  player
+     00000470  C$player.c$150$1_0$170             player
+     00000470  XFplayer$sched$0$0                 player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 13.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000471  A$lcc27318590$710                  player
+     00000471  C$player.c$152$1_0$173             player
+     00000471  C$player.c$154$2_0$173             player
+     00000471  Fplayer$rows$0$0                   player
+     00000473  A$lcc27318590$712                  player
+     00000474  A$lcc27318590$713                  player
+     00000477  A$lcc27318590$714                  player
+     00000478  A$lcc27318590$715                  player
+     0000047B  A$lcc27318590$716                  player
+     0000047C  A$lcc27318590$717                  player
+     0000047F  A$lcc27318590$718                  player
+     00000480  A$lcc27318590$719                  player
+     00000483  A$lcc27318590$720                  player
+     00000485  A$lcc27318590$721                  player
+     00000488  A$lcc27318590$722                  player
+     00000489  A$lcc27318590$723                  player
+     0000048C  A$lcc27318590$724                  player
+     0000048D  A$lcc27318590$725                  player
+     0000048E  A$lcc27318590$726                  player
+     0000048F  A$lcc27318590$727                  player
+     00000492  A$lcc27318590$728                  player
+     00000493  A$lcc27318590$729                  player
+     00000494  A$lcc27318590$730                  player
+     00000495  A$lcc27318590$731                  player
+     00000496  A$lcc27318590$732                  player
+     00000498  A$lcc27318590$733                  player
+     00000499  A$lcc27318590$734                  player
+     0000049B  A$lcc27318590$735                  player
+     0000049C  A$lcc27318590$737                  player
+     0000049D  A$lcc27318590$738                  player
+     0000049F  A$lcc27318590$739                  player
+     000004A0  A$lcc27318590$740                  player
+     000004A2  A$lcc27318590$741                  player
+     000004A3  A$lcc27318590$743                  player
+     000004A4  A$lcc27318590$744                  player
+     000004A5  A$lcc27318590$745                  player
+     000004A7  A$lcc27318590$746                  player
+     000004A9  A$lcc27318590$754                  player
+     000004A9  C$player.c$155$2_0$173             player
+     000004A9  XFplayer$rows$0$0                  player
+     000004AA  A$lcc27318590$764                  player
+     000004AA  C$player.c$157$2_0$176             player
+     000004AA  Fplayer$upload$0$0                 player
+     000004AC  A$lcc27318590$765                  player
+     000004AD  A$lcc27318590$766                  player
+     000004AE  A$lcc27318590$770                  player
+     000004AE  C$player.c$159$1_0$176             player
+     000004AF  A$lcc27318590$771                  player
+     000004B1  A$lcc27318590$772                  player
+     000004B3  A$lcc27318590$773                  player
+     000004B4  A$lcc27318590$777                  player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 14.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000004B4  C$player.c$160$1_0$176             player
+     000004B5  A$lcc27318590$778                  player
+     000004B6  A$lcc27318590$779                  player
+     000004B8  A$lcc27318590$780                  player
+     000004B9  A$lcc27318590$781                  player
+     000004BB  A$lcc27318590$782                  player
+     000004BD  A$lcc27318590$784                  player
+     000004BE  A$lcc27318590$785                  player
+     000004C0  A$lcc27318590$787                  player
+     000004C2  A$lcc27318590$788                  player
+     000004C3  A$lcc27318590$789                  player
+     000004C4  A$lcc27318590$793                  player
+     000004C4  C$player.c$161$1_0$176             player
+     000004C5  A$lcc27318590$794                  player
+     000004C8  A$lcc27318590$795                  player
+     000004CB  A$lcc27318590$799                  player
+     000004CB  C$player.c$162$1_0$176             player
+     000004CC  A$lcc27318590$800                  player
+     000004CD  A$lcc27318590$801                  player
+     000004CE  A$lcc27318590$802                  player
+     000004D1  A$lcc27318590$803                  player
+     000004D2  A$lcc27318590$807                  player
+     000004D2  C$player.c$163$1_0$176             player
+     000004D3  A$lcc27318590$808                  player
+     000004D4  A$lcc27318590$809                  player
+     000004D5  A$lcc27318590$810                  player
+     000004D6  A$lcc27318590$811                  player
+     000004D7  A$lcc27318590$812                  player
+     000004D8  A$lcc27318590$813                  player
+     000004D9  A$lcc27318590$814                  player
+     000004DA  A$lcc27318590$815                  player
+     000004DB  A$lcc27318590$816                  player
+     000004DC  A$lcc27318590$817                  player
+     000004DD  A$lcc27318590$818                  player
+     000004DE  A$lcc27318590$819                  player
+     000004DF  A$lcc27318590$820                  player
+     000004E0  A$lcc27318590$824                  player
+     000004E0  C$player.c$164$1_0$176             player
+     000004E1  A$lcc27318590$825                  player
+     000004E2  A$lcc27318590$826                  player
+     000004E3  A$lcc27318590$827                  player
+     000004E4  A$lcc27318590$828                  player
+     000004E7  A$lcc27318590$829                  player
+     000004E8  A$lcc27318590$833                  player
+     000004E8  C$player.c$165$1_0$176             player
+     000004E9  A$lcc27318590$834                  player
+     000004EA  A$lcc27318590$835                  player
+     000004EB  A$lcc27318590$836                  player
+     000004EC  A$lcc27318590$837                  player
+     000004ED  A$lcc27318590$838                  player
+     000004EE  A$lcc27318590$839                  player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 15.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000004F0  A$lcc27318590$840                  player
+     000004F1  A$lcc27318590$841                  player
+     000004F2  A$lcc27318590$842                  player
+     000004F3  A$lcc27318590$846                  player
+     000004F3  C$player.c$166$1_0$176             player
+     000004F6  A$lcc27318590$847                  player
+     000004F7  A$lcc27318590$848                  player
+     000004F8  A$lcc27318590$849                  player
+     000004F9  A$lcc27318590$850                  player
+     000004FB  A$lcc27318590$851                  player
+     000004FC  A$lcc27318590$852                  player
+     000004FD  A$lcc27318590$853                  player
+     000004FF  A$lcc27318590$854                  player
+     00000500  A$lcc27318590$855                  player
+     00000502  A$lcc27318590$856                  player
+     00000504  A$lcc27318590$858                  player
+     00000505  A$lcc27318590$859                  player
+     00000507  A$lcc27318590$861                  player
+     0000050A  A$lcc27318590$862                  player
+     0000050B  A$lcc27318590$863                  player
+     0000050E  A$lcc27318590$864                  player
+     00000510  A$lcc27318590$865                  player
+     00000513  A$lcc27318590$866                  player
+     00000514  A$lcc27318590$867                  player
+     00000515  A$lcc27318590$868                  player
+     00000516  A$lcc27318590$869                  player
+     00000517  A$lcc27318590$870                  player
+     00000519  A$lcc27318590$871                  player
+     0000051A  A$lcc27318590$872                  player
+     0000051C  A$lcc27318590$873                  player
+     0000051D  A$lcc27318590$874                  player
+     0000051E  A$lcc27318590$875                  player
+     00000521  A$lcc27318590$876                  player
+     00000522  A$lcc27318590$877                  player
+     00000523  A$lcc27318590$881                  player
+     00000523  C$player.c$167$1_0$176             player
+     00000524  A$lcc27318590$882                  player
+     00000525  A$lcc27318590$883                  player
+     00000526  A$lcc27318590$884                  player
+     00000527  A$lcc27318590$885                  player
+     00000528  A$lcc27318590$886                  player
+     00000529  A$lcc27318590$887                  player
+     0000052A  A$lcc27318590$888                  player
+     0000052B  A$lcc27318590$889                  player
+     0000052C  A$lcc27318590$893                  player
+     0000052C  C$player.c$168$1_0$176             player
+     0000052E  A$lcc27318590$894                  player
+     0000052F  A$lcc27318590$895                  player
+     00000531  A$lcc27318590$896                  player
+     00000532  A$lcc27318590$897                  player
+     00000533  A$lcc27318590$898                  player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 16.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000535  A$lcc27318590$899                  player
+     00000538  A$lcc27318590$900                  player
+     00000539  A$lcc27318590$901                  player
+     0000053A  A$lcc27318590$902                  player
+     0000053B  A$lcc27318590$903                  player
+     0000053D  A$lcc27318590$904                  player
+     0000053E  A$lcc27318590$905                  player
+     0000053F  A$lcc27318590$906                  player
+     00000541  A$lcc27318590$907                  player
+     00000542  A$lcc27318590$908                  player
+     00000544  A$lcc27318590$909                  player
+     00000546  A$lcc27318590$911                  player
+     00000547  A$lcc27318590$912                  player
+     00000549  A$lcc27318590$914                  player
+     0000054C  A$lcc27318590$915                  player
+     0000054D  A$lcc27318590$916                  player
+     00000550  A$lcc27318590$917                  player
+     00000553  A$lcc27318590$918                  player
+     00000554  A$lcc27318590$919                  player
+     00000555  A$lcc27318590$920                  player
+     00000556  A$lcc27318590$921                  player
+     00000557  A$lcc27318590$922                  player
+     00000559  A$lcc27318590$923                  player
+     0000055A  A$lcc27318590$924                  player
+     0000055C  A$lcc27318590$925                  player
+     0000055D  A$lcc27318590$926                  player
+     0000055E  A$lcc27318590$927                  player
+     00000561  A$lcc27318590$928                  player
+     00000562  A$lcc27318590$929                  player
+     00000563  A$lcc27318590$934                  player
+     00000563  C$player.c$169$1_0$176             player
+     00000564  A$lcc27318590$935                  player
+     00000565  A$lcc27318590$936                  player
+     00000566  A$lcc27318590$937                  player
+     00000567  A$lcc27318590$938                  player
+     00000568  A$lcc27318590$939                  player
+     00000569  A$lcc27318590$940                  player
+     0000056A  A$lcc27318590$941                  player
+     0000056B  A$lcc27318590$942                  player
+     0000056C  A$lcc27318590$946                  player
+     0000056C  C$player.c$170$1_0$176             player
+     0000056D  A$lcc27318590$947                  player
+     0000056F  A$lcc27318590$948                  player
+     00000570  A$lcc27318590$949                  player
+     00000571  A$lcc27318590$950                  player
+     00000572  A$lcc27318590$951                  player
+     00000575  A$lcc27318590$952                  player
+     00000576  A$lcc27318590$953                  player
+     00000579  A$lcc27318590$954                  player
+     0000057A  A$lcc27318590$955                  player
+     0000057B  A$lcc27318590$956                  player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 17.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000057C  A$lcc27318590$960                  player
+     0000057C  C$player.c$171$2_0$179             player
+     0000057F  A$lcc27318590$961                  player
+     00000580  A$lcc27318590$962                  player
+     00000582  A$lcc27318590$963                  player
+     00000585  A$lcc27318590$964                  player
+     00000586  A$lcc27318590$965                  player
+     00000588  A$lcc27318590$969                  player
+     00000588  C$player.c$172$3_0$180             player
+     0000058A  A$lcc27318590$970                  player
+     0000058C  A$lcc27318590$971                  player
+     0000058D  A$lcc27318590$972                  player
+     0000058F  A$lcc27318590$973                  player
+     00000590  A$lcc27318590$974                  player
+     00000591  A$lcc27318590$975                  player
+     00000592  A$lcc27318590$976                  player
+     00000595  A$lcc27318590$977                  player
+     00000596  A$lcc27318590$978                  player
+     00000597  A$lcc27318590$979                  player
+     00000599  A$lcc27318590$980                  player
+     0000059C  A$lcc27318590$981                  player
+     0000059D  A$lcc27318590$982                  player
+     0000059E  A$lcc27318590$983                  player
+     0000059F  A$lcc27318590$987                  player
+     0000059F  C$player.c$173$3_0$180             player
+     000005A2  A$lcc27318590$988                  player
+     000005A3  A$lcc27318590$989                  player
+     000005A6  A$lcc27318590$990                  player
+     000005A9  A$lcc27318590$995                  player
+     000005A9  C$player.c$175$1_0$176             player
+     000005AB  A$lcc27318590$996                  player
+     000005AC  A$lcc27318590$997                  player
+     000005AD  A$lcc27318590$998                  player
+     000005AF  A$lcc27318590$999                  player
+     000005B1  A$lcc27318590$1000                 player
+     000005B3  A$lcc27318590$1002                 player
+     000005B6  A$lcc27318590$1006                 player
+     000005B8  A$lcc27318590$1011                 player
+     000005B8  C$player.c$176$1_0$176             player
+     000005B8  XFplayer$upload$0$0                player
+     000005B9  A$lcc27318590$1021                 player
+     000005B9  C$player.c$180$1_0$182             player
+     000005B9  G$main$0$0                         player
+     000005B9  _main                              player
+     000005BB  A$lcc27318590$1025                 player
+     000005BB  C$player.c$184$1_0$182             player
+     000005BE  A$lcc27318590$1026                 player
+     000005C0  A$lcc27318590$1027                 player
+     000005C2  A$lcc27318590$1028                 player
+     000005C4  A$lcc27318590$1029                 player
+     000005C5  A$lcc27318590$1031                 player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 18.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000005C8  A$lcc27318590$1035                 player
+     000005C8  C$player.c$185$1_0$182             player
+     000005CB  A$lcc27318590$1039                 player
+     000005CB  C$player.c$186$1_0$182             player
+     000005CE  A$lcc27318590$1040                 player
+     000005D1  A$lcc27318590$1044                 player
+     000005D1  C$player.c$188$1_0$182             player
+     000005D4  A$lcc27318590$1045                 player
+     000005D5  A$lcc27318590$1046                 player
+     000005D8  A$lcc27318590$1047                 player
+     000005D9  A$lcc27318590$1048                 player
+     000005DC  A$lcc27318590$1049                 player
+     000005DD  A$lcc27318590$1050                 player
+     000005DE  A$lcc27318590$1051                 player
+     000005DF  A$lcc27318590$1055                 player
+     000005DF  C$player.c$189$1_0$182             player
+     000005E2  A$lcc27318590$1056                 player
+     000005E4  A$lcc27318590$1057                 player
+     000005E5  A$lcc27318590$1058                 player
+     000005E8  A$lcc27318590$1059                 player
+     000005E9  A$lcc27318590$1060                 player
+     000005EB  A$lcc27318590$1061                 player
+     000005EE  A$lcc27318590$1062                 player
+     000005EF  A$lcc27318590$1063                 player
+     000005F0  A$lcc27318590$1064                 player
+     000005F1  A$lcc27318590$1065                 player
+     000005F3  A$lcc27318590$1066                 player
+     000005F5  A$lcc27318590$1067                 player
+     000005F6  A$lcc27318590$1068                 player
+     000005F7  A$lcc27318590$1069                 player
+     000005F8  A$lcc27318590$1070                 player
+     000005F9  A$lcc27318590$1071                 player
+     000005FA  A$lcc27318590$1072                 player
+     000005FB  A$lcc27318590$1073                 player
+     000005FC  A$lcc27318590$1074                 player
+     000005FE  A$lcc27318590$1075                 player
+     000005FF  A$lcc27318590$1076                 player
+     00000601  A$lcc27318590$1077                 player
+     00000602  A$lcc27318590$1078                 player
+     00000604  A$lcc27318590$1079                 player
+     00000605  A$lcc27318590$1080                 player
+     00000607  A$lcc27318590$1081                 player
+     00000608  A$lcc27318590$1082                 player
+     00000609  A$lcc27318590$1083                 player
+     0000060A  A$lcc27318590$1084                 player
+     0000060B  A$lcc27318590$1085                 player
+     0000060E  A$lcc27318590$1086                 player
+     0000060F  A$lcc27318590$1087                 player
+     00000611  A$lcc27318590$1088                 player
+     00000613  A$lcc27318590$1089                 player
+     00000614  A$lcc27318590$1090                 player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 19.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000616  A$lcc27318590$1091                 player
+     00000617  A$lcc27318590$1092                 player
+     00000619  A$lcc27318590$1093                 player
+     0000061A  A$lcc27318590$1094                 player
+     0000061C  A$lcc27318590$1095                 player
+     0000061D  A$lcc27318590$1096                 player
+     0000061E  A$lcc27318590$1097                 player
+     0000061F  A$lcc27318590$1098                 player
+     00000620  A$lcc27318590$1099                 player
+     00000623  A$lcc27318590$1100                 player
+     00000624  A$lcc27318590$1101                 player
+     00000626  A$lcc27318590$1102                 player
+     00000627  A$lcc27318590$1103                 player
+     0000062A  A$lcc27318590$1104                 player
+     0000062B  A$lcc27318590$1105                 player
+     0000062E  A$lcc27318590$1106                 player
+     0000062F  A$lcc27318590$1107                 player
+     00000632  A$lcc27318590$1108                 player
+     00000633  A$lcc27318590$1109                 player
+     00000636  A$lcc27318590$1113                 player
+     00000636  C$player.c$190$1_0$182             player
+     00000639  A$lcc27318590$1114                 player
+     0000063B  A$lcc27318590$1115                 player
+     0000063C  A$lcc27318590$1116                 player
+     0000063F  A$lcc27318590$1117                 player
+     00000640  A$lcc27318590$1118                 player
+     00000642  A$lcc27318590$1119                 player
+     00000645  A$lcc27318590$1120                 player
+     00000646  A$lcc27318590$1121                 player
+     00000647  A$lcc27318590$1122                 player
+     00000648  A$lcc27318590$1123                 player
+     0000064A  A$lcc27318590$1124                 player
+     0000064C  A$lcc27318590$1125                 player
+     0000064D  A$lcc27318590$1126                 player
+     0000064E  A$lcc27318590$1127                 player
+     0000064F  A$lcc27318590$1128                 player
+     00000650  A$lcc27318590$1129                 player
+     00000651  A$lcc27318590$1130                 player
+     00000652  A$lcc27318590$1131                 player
+     00000653  A$lcc27318590$1132                 player
+     00000655  A$lcc27318590$1133                 player
+     00000656  A$lcc27318590$1134                 player
+     00000658  A$lcc27318590$1135                 player
+     00000659  A$lcc27318590$1136                 player
+     0000065B  A$lcc27318590$1137                 player
+     0000065C  A$lcc27318590$1138                 player
+     0000065E  A$lcc27318590$1139                 player
+     0000065F  A$lcc27318590$1140                 player
+     00000660  A$lcc27318590$1141                 player
+     00000661  A$lcc27318590$1142                 player
+     00000662  A$lcc27318590$1143                 player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 20.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000665  A$lcc27318590$1144                 player
+     00000666  A$lcc27318590$1145                 player
+     00000668  A$lcc27318590$1146                 player
+     0000066A  A$lcc27318590$1147                 player
+     0000066B  A$lcc27318590$1148                 player
+     0000066D  A$lcc27318590$1149                 player
+     0000066E  A$lcc27318590$1150                 player
+     00000670  A$lcc27318590$1151                 player
+     00000671  A$lcc27318590$1152                 player
+     00000673  A$lcc27318590$1153                 player
+     00000674  A$lcc27318590$1154                 player
+     00000675  A$lcc27318590$1155                 player
+     00000676  A$lcc27318590$1156                 player
+     00000677  A$lcc27318590$1157                 player
+     0000067A  A$lcc27318590$1158                 player
+     0000067B  A$lcc27318590$1159                 player
+     0000067D  A$lcc27318590$1160                 player
+     0000067E  A$lcc27318590$1161                 player
+     00000681  A$lcc27318590$1162                 player
+     00000682  A$lcc27318590$1163                 player
+     00000685  A$lcc27318590$1164                 player
+     00000686  A$lcc27318590$1165                 player
+     00000689  A$lcc27318590$1166                 player
+     0000068A  A$lcc27318590$1167                 player
+     0000068D  A$lcc27318590$1171                 player
+     0000068D  C$player.c$191$1_0$182             player
+     00000690  A$lcc27318590$1172                 player
+     00000692  A$lcc27318590$1173                 player
+     00000695  A$lcc27318590$1174                 player
+     00000698  A$lcc27318590$1175                 player
+     00000699  A$lcc27318590$1176                 player
+     0000069B  A$lcc27318590$1177                 player
+     0000069E  A$lcc27318590$1181                 player
+     0000069E  C$player.c$192$1_0$182             player
+     000006A1  A$lcc27318590$1182                 player
+     000006A2  A$lcc27318590$1183                 player
+     000006A5  A$lcc27318590$1184                 player
+     000006A6  A$lcc27318590$1185                 player
+     000006A9  A$lcc27318590$1186                 player
+     000006AA  A$lcc27318590$1187                 player
+     000006AB  A$lcc27318590$1188                 player
+     000006AC  A$lcc27318590$1189                 player
+     000006AF  A$lcc27318590$1190                 player
+     000006B0  A$lcc27318590$1191                 player
+     000006B3  A$lcc27318590$1192                 player
+     000006B4  A$lcc27318590$1193                 player
+     000006B7  A$lcc27318590$1194                 player
+     000006B8  A$lcc27318590$1195                 player
+     000006B9  A$lcc27318590$1196                 player
+     000006BA  A$lcc27318590$1200                 player
+     000006BA  C$player.c$193$1_0$182             player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 21.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000006BD  A$lcc27318590$1201                 player
+     000006BF  A$lcc27318590$1202                 player
+     000006C0  A$lcc27318590$1203                 player
+     000006C3  A$lcc27318590$1204                 player
+     000006C4  A$lcc27318590$1205                 player
+     000006C6  A$lcc27318590$1206                 player
+     000006C9  A$lcc27318590$1207                 player
+     000006CA  A$lcc27318590$1208                 player
+     000006CB  A$lcc27318590$1209                 player
+     000006CC  A$lcc27318590$1210                 player
+     000006CE  A$lcc27318590$1211                 player
+     000006D0  A$lcc27318590$1212                 player
+     000006D1  A$lcc27318590$1213                 player
+     000006D2  A$lcc27318590$1214                 player
+     000006D3  A$lcc27318590$1215                 player
+     000006D4  A$lcc27318590$1216                 player
+     000006D5  A$lcc27318590$1217                 player
+     000006D6  A$lcc27318590$1218                 player
+     000006D7  A$lcc27318590$1219                 player
+     000006D9  A$lcc27318590$1220                 player
+     000006DA  A$lcc27318590$1221                 player
+     000006DC  A$lcc27318590$1222                 player
+     000006DD  A$lcc27318590$1223                 player
+     000006DF  A$lcc27318590$1224                 player
+     000006E0  A$lcc27318590$1225                 player
+     000006E2  A$lcc27318590$1226                 player
+     000006E3  A$lcc27318590$1227                 player
+     000006E4  A$lcc27318590$1228                 player
+     000006E5  A$lcc27318590$1229                 player
+     000006E6  A$lcc27318590$1230                 player
+     000006E9  A$lcc27318590$1231                 player
+     000006EA  A$lcc27318590$1232                 player
+     000006EC  A$lcc27318590$1233                 player
+     000006EE  A$lcc27318590$1234                 player
+     000006EF  A$lcc27318590$1235                 player
+     000006F1  A$lcc27318590$1236                 player
+     000006F2  A$lcc27318590$1237                 player
+     000006F4  A$lcc27318590$1238                 player
+     000006F5  A$lcc27318590$1239                 player
+     000006F7  A$lcc27318590$1240                 player
+     000006F8  A$lcc27318590$1241                 player
+     000006F9  A$lcc27318590$1242                 player
+     000006FA  A$lcc27318590$1243                 player
+     000006FB  A$lcc27318590$1244                 player
+     000006FE  A$lcc27318590$1245                 player
+     000006FF  A$lcc27318590$1246                 player
+     00000701  A$lcc27318590$1247                 player
+     00000702  A$lcc27318590$1248                 player
+     00000705  A$lcc27318590$1249                 player
+     00000706  A$lcc27318590$1250                 player
+     00000709  A$lcc27318590$1251                 player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 22.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000070A  A$lcc27318590$1252                 player
+     0000070D  A$lcc27318590$1253                 player
+     0000070E  A$lcc27318590$1254                 player
+     00000711  A$lcc27318590$1258                 player
+     00000711  C$player.c$194$1_0$182             player
+     00000714  A$lcc27318590$1259                 player
+     00000715  A$lcc27318590$1260                 player
+     00000718  A$lcc27318590$1261                 player
+     00000719  A$lcc27318590$1262                 player
+     0000071C  A$lcc27318590$1263                 player
+     0000071D  A$lcc27318590$1264                 player
+     00000720  A$lcc27318590$1265                 player
+     00000722  A$lcc27318590$1269                 player
+     00000722  C$player.c$195$2_0$183             player
+     00000725  A$lcc27318590$1270                 player
+     00000726  A$lcc27318590$1271                 player
+     00000728  A$lcc27318590$1275                 player
+     00000728  C$player.c$196$3_0$184             player
+     0000072A  A$lcc27318590$1276                 player
+     0000072C  A$lcc27318590$1277                 player
+     0000072F  A$lcc27318590$1278                 player
+     00000730  A$lcc27318590$1279                 player
+     00000733  A$lcc27318590$1280                 player
+     00000734  A$lcc27318590$1281                 player
+     00000737  A$lcc27318590$1282                 player
+     00000738  A$lcc27318590$1283                 player
+     0000073B  A$lcc27318590$1284                 player
+     0000073D  A$lcc27318590$1285                 player
+     0000073F  A$lcc27318590$1286                 player
+     00000741  A$lcc27318590$1290                 player
+     00000741  C$player.c$197$4_0$185             player
+     00000743  A$lcc27318590$1292                 player
+     00000744  A$lcc27318590$1293                 player
+     00000747  A$lcc27318590$1294                 player
+     00000748  A$lcc27318590$1295                 player
+     0000074A  A$lcc27318590$1296                 player
+     0000074B  A$lcc27318590$1297                 player
+     0000074C  A$lcc27318590$1298                 player
+     0000074D  A$lcc27318590$1299                 player
+     0000074E  A$lcc27318590$1300                 player
+     00000751  A$lcc27318590$1301                 player
+     00000753  A$lcc27318590$1302                 player
+     00000754  A$lcc27318590$1303                 player
+     00000755  A$lcc27318590$1304                 player
+     00000756  A$lcc27318590$1305                 player
+     00000758  A$lcc27318590$1306                 player
+     0000075A  A$lcc27318590$1311                 player
+     0000075A  C$player.c$199$1_0$182             player
+     0000075C  A$lcc27318590$1312                 player
+     0000075E  A$lcc27318590$1313                 player
+     0000075F  A$lcc27318590$1314                 player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 23.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000761  A$lcc27318590$1315                 player
+     00000762  A$lcc27318590$1316                 player
+     00000764  A$lcc27318590$1320                 player
+     00000764  C$player.c$200$1_0$182             player
+     00000766  A$lcc27318590$1321                 player
+     00000768  A$lcc27318590$1322                 player
+     0000076A  A$lcc27318590$1323                 player
+     0000076C  A$lcc27318590$1324                 player
+     0000076E  A$lcc27318590$1325                 player
+     00000770  A$lcc27318590$1329                 player
+     00000770  C$player.c$201$1_0$182             player
+     00000772  A$lcc27318590$1330                 player
+     00000774  A$lcc27318590$1331                 player
+     00000776  A$lcc27318590$1332                 player
+     00000778  A$lcc27318590$1336                 player
+     00000778  C$player.c$202$1_0$182             player
+     0000077A  A$lcc27318590$1337                 player
+     0000077C  A$lcc27318590$1341                 player
+     0000077C  C$player.c$203$1_0$182             player
+     0000077D  A$lcc27318590$1342                 player
+     00000780  A$lcc27318590$1343                 player
+     00000783  A$lcc27318590$1344                 player
+     00000786  A$lcc27318590$1345                 player
+     00000789  A$lcc27318590$1346                 player
+     0000078A  A$lcc27318590$1350                 player
+     0000078A  C$player.c$204$1_0$182             player
+     0000078C  A$lcc27318590$1351                 player
+     0000078F  A$lcc27318590$1353                 player
+     00000790  A$lcc27318590$1357                 player
+     00000790  C$player.c$206$1_0$182             player
+     00000791  A$lcc27318590$1358                 player
+     00000794  A$lcc27318590$1359                 player
+     00000795  A$lcc27318590$1360                 player
+     00000796  A$lcc27318590$1361                 player
+     00000797  A$lcc27318590$1362                 player
+     0000079A  A$lcc27318590$1363                 player
+     0000079B  A$lcc27318590$1364                 player
+     0000079C  A$lcc27318590$1365                 player
+     0000079F  A$lcc27318590$1366                 player
+     000007A1  A$lcc27318590$1367                 player
+     000007A4  A$lcc27318590$1368                 player
+     000007A7  A$lcc27318590$1369                 player
+     000007AA  A$lcc27318590$1370                 player
+     000007AD  A$lcc27318590$1374                 player
+     000007AD  C$player.c$207$1_0$182             player
+     000007B0  A$lcc27318590$1375                 player
+     000007B3  A$lcc27318590$1380                 player
+     000007B3  C$player.c$209$2_0$187             player
+     000007B6  A$lcc27318590$1381                 player
+     000007B7  A$lcc27318590$1382                 player
+     000007B9  A$lcc27318590$1386                 player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 24.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000007B9  C$player.c$210$2_0$187             player
+     000007BC  A$lcc27318590$1387                 player
+     000007BF  A$lcc27318590$1388                 player
+     000007C0  A$lcc27318590$1389                 player
+     000007C1  A$lcc27318590$1390                 player
+     000007C4  A$lcc27318590$1391                 player
+     000007C7  A$lcc27318590$1392                 player
+     000007C8  A$lcc27318590$1393                 player
+     000007C9  A$lcc27318590$1394                 player
+     000007CA  A$lcc27318590$1395                 player
+     000007CB  A$lcc27318590$1396                 player
+     000007CC  A$lcc27318590$1397                 player
+     000007CD  A$lcc27318590$1398                 player
+     000007D0  A$lcc27318590$1399                 player
+     000007D3  A$lcc27318590$1400                 player
+     000007D4  A$lcc27318590$1401                 player
+     000007D7  A$lcc27318590$1402                 player
+     000007D8  A$lcc27318590$1403                 player
+     000007D9  A$lcc27318590$1404                 player
+     000007DC  A$lcc27318590$1405                 player
+     000007DD  A$lcc27318590$1406                 player
+     000007E0  A$lcc27318590$1407                 player
+     000007E1  A$lcc27318590$1408                 player
+     000007E2  A$lcc27318590$1409                 player
+     000007E5  A$lcc27318590$1413                 player
+     000007E5  C$player.c$211$1_0$182             player
+     000007E8  A$lcc27318590$1414                 player
+     000007EA  A$lcc27318590$1415                 player
+     000007EB  A$lcc27318590$1416                 player
+     000007EE  A$lcc27318590$1417                 player
+     000007F0  A$lcc27318590$1418                 player
+     000007F1  A$lcc27318590$1419                 player
+     000007F2  A$lcc27318590$1420                 player
+     000007F3  A$lcc27318590$1421                 player
+     000007F4  A$lcc27318590$1422                 player
+     000007F5  A$lcc27318590$1426                 player
+     000007F5  C$player.c$212$3_0$188             player
+     000007F6  A$lcc27318590$1427                 player
+     000007F7  A$lcc27318590$1428                 player
+     000007F8  A$lcc27318590$1429                 player
+     000007F9  A$lcc27318590$1430                 player
+     000007FB  A$lcc27318590$1431                 player
+     000007FC  A$lcc27318590$1432                 player
+     000007FD  A$lcc27318590$1437                 player
+     000007FD  C$player.c$213$3_0$189             player
+     000007FE  A$lcc27318590$1438                 player
+     00000801  A$lcc27318590$1439                 player
+     00000802  A$lcc27318590$1440                 player
+     00000804  A$lcc27318590$1441                 player
+     00000806  A$lcc27318590$1442                 player
+     00000807  A$lcc27318590$1447                 player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 25.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000807  C$player.c$214$3_0$190             player
+     0000080A  A$lcc27318590$1448                 player
+     0000080B  A$lcc27318590$1449                 player
+     0000080C  A$lcc27318590$1450                 player
+     0000080D  A$lcc27318590$1451                 player
+     0000080E  A$lcc27318590$1452                 player
+     0000080F  A$lcc27318590$1453                 player
+     00000811  A$lcc27318590$1457                 player
+     00000811  C$player.c$215$5_0$192             player
+     00000814  A$lcc27318590$1458                 player
+     00000815  A$lcc27318590$1459                 player
+     00000818  A$lcc27318590$1460                 player
+     00000819  A$lcc27318590$1461                 player
+     0000081A  A$lcc27318590$1462                 player
+     0000081C  A$lcc27318590$1463                 player
+     0000081D  A$lcc27318590$1464                 player
+     0000081E  A$lcc27318590$1465                 player
+     00000820  A$lcc27318590$1466                 player
+     00000821  A$lcc27318590$1467                 player
+     00000822  A$lcc27318590$1468                 player
+     00000823  A$lcc27318590$1469                 player
+     00000825  A$lcc27318590$1473                 player
+     00000825  C$player.c$216$6_0$193             player
+     00000828  A$lcc27318590$1474                 player
+     00000829  A$lcc27318590$1475                 player
+     0000082C  A$lcc27318590$1476                 player
+     0000082D  A$lcc27318590$1477                 player
+     0000082E  A$lcc27318590$1478                 player
+     0000082F  A$lcc27318590$1479                 player
+     00000830  A$lcc27318590$1480                 player
+     00000831  A$lcc27318590$1481                 player
+     00000832  A$lcc27318590$1482                 player
+     00000833  A$lcc27318590$1483                 player
+     00000836  A$lcc27318590$1484                 player
+     00000837  A$lcc27318590$1485                 player
+     00000838  A$lcc27318590$1486                 player
+     0000083B  A$lcc27318590$1487                 player
+     0000083C  A$lcc27318590$1488                 player
+     0000083F  A$lcc27318590$1489                 player
+     00000840  A$lcc27318590$1490                 player
+     00000843  A$lcc27318590$1491                 player
+     00000846  A$lcc27318590$1492                 player
+     00000847  A$lcc27318590$1493                 player
+     00000848  A$lcc27318590$1494                 player
+     00000849  A$lcc27318590$1495                 player
+     0000084C  A$lcc27318590$1496                 player
+     0000084E  A$lcc27318590$1497                 player
+     00000851  A$lcc27318590$1498                 player
+     00000854  A$lcc27318590$1502                 player
+     00000854  C$player.c$217$6_0$193             player
+     00000857  A$lcc27318590$1510                 player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 26.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000200    0000074B =        1867. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000857  C$player.c$219$4_0$191             player
+     00000857  C$player.c$220$5_0$194             player
+     00000858  A$lcc27318590$1511                 player
+     0000085B  A$lcc27318590$1512                 player
+     0000085C  A$lcc27318590$1513                 player
+     0000085E  A$lcc27318590$1514                 player
+     00000860  A$lcc27318590$1515                 player
+     00000861  A$lcc27318590$1520                 player
+     00000861  C$player.c$222$2_0$187             player
+     00000864  A$lcc27318590$1521                 player
+     00000865  A$lcc27318590$1522                 player
+     00000866  A$lcc27318590$1523                 player
+     00000867  A$lcc27318590$1527                 player
+     00000867  C$player.c$223$2_0$187             player
+     00000868  A$lcc27318590$1528                 player
+     00000869  A$lcc27318590$1529                 player
+     0000086A  A$lcc27318590$1530                 player
+     0000086D  A$lcc27318590$1531                 player
+     0000086E  A$lcc27318590$1532                 player
+     0000086F  A$lcc27318590$1533                 player
+     00000870  A$lcc27318590$1534                 player
+     00000873  A$lcc27318590$1535                 player
+     00000874  A$lcc27318590$1536                 player
+     00000875  A$lcc27318590$1537                 player
+     00000876  A$lcc27318590$1541                 player
+     00000876  C$player.c$224$2_0$187             player
+     00000877  A$lcc27318590$1542                 player
+     00000878  A$lcc27318590$1543                 player
+     0000087B  A$lcc27318590$1544                 player
+     0000087E  A$lcc27318590$1548                 player
+     00000880  A$lcc27318590$1553                 player
+     00000880  C$player.c$226$1_0$182             player
+     00000880  XG$main$0$0                        player
+     00000881  Fplayer$grays$0_0$0                player
+     00000889  _set_sprite_palette                CGB
+     0000088E  _set_bkg_palette                   CGB
+     00000891  .set_palette                       CGB
+     000008B0  _set_sprite_palette_entry          CGB
+     000008B5  _set_bkg_palette_entry             CGB
+     000008B8  .set_palette_entry                 CGB
+     000008D4  ___memcpy                          
+     000008D4  _memcpy                            
+     00000906  __mulsuchar                        mul
+     00000909  __muluschar                        mul
+     00000912  __mulschar                         mul
+     0000091A  __mulint                           mul
+     00000939  __muluchar                         mul
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 27.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HEADER0                            00000000    00000001 =           1. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000020  .call_hl                           Runtime
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 28.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HEADER1                            00000000    00000005 =           5. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000028  .MemsetSmall                       Runtime
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 29.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HEADER2                            00000000    00000007 =           7. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000030  .MemcpySmall                       Runtime
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 30.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HEADER3                            00000000    00000008 =           8. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00/V05.40 + sdld,  page 31.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HEADER4                            00000000    00000060 =          96. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000080  .int                               Runtime
+     0000008F  _wait_int_handler                  Runtime
+     0000009C  __standard_VBL_handler             Runtime
+     000000AB  _refresh_OAM                       Runtime
+     000000CC  _set_interrupts                    Runtime
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 32.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HEADER5                            00000000    00000001 =           1. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00/V05.40 + sdld,  page 33.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HEADER6                            00000000    00000002 =           2. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00/V05.40 + sdld,  page 34.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HEADER7                            00000000    00000030 =          48. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00/V05.40 + sdld,  page 35.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HEADER8                            00000000    00000006 =           6. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00/V05.40 + sdld,  page 36.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HEADER9                            00000000    00000003 =           3. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00/V05.40 + sdld,  page 37.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HEADERa                            00000000    00000001 =           1. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00/V05.40 + sdld,  page 38.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HEADERb                            00000000    00000001 =           1. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00/V05.40 + sdld,  page 39.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HEADERc                            00000000    00000001 =           1. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00/V05.40 + sdld,  page 40.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HEADERd                            00000000    00000002 =           2. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00/V05.40 + sdld,  page 41.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HEADERe                            00000000    00000001 =           1. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00/V05.40 + sdld,  page 42.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HEADERf                            00000000    00000001 =           1. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00/V05.40 + sdld,  page 43.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HEADER10                           00000000    00000002 =           2. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00/V05.40 + sdld,  page 44.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HEADER11                           00000000    000000AB =         171. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000150  .reset                             Runtime
+     00000150  _reset                             Runtime
+     00000157  .code_start                        Runtime
+     000001B9  _exit                              Runtime
+     000001BD  .wait_vbl_done                     Runtime
+     000001BD  _vsync                             Runtime
+     000001BD  _wait_vbl_done                     Runtime
+     000001CD  .remove_VBL                        Runtime
+     000001CD  _remove_VBL                        Runtime
+     000001D0  .remove_int                        Runtime
+     000001ED  .add_VBL                           Runtime
+     000001ED  _add_VBL                           Runtime
+     000001F0  .add_int                           Runtime
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 45.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HOME                               0000094B    00000167 =         359. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000094B  .memset_simple                     Runtime
+     00000954  .memcpy_simple                     Runtime
+     00000971  .display_off                       Runtime
+     00000971  _display_off                       Runtime
+     00000989  _add_TIM                           
+     0000098C  .add_TIM                           
+     00000992  .remove_TIM                        
+     00000992  _remove_TIM                        
+     00000998  _memset                            memset
+     000009CB  __mullong                          _mullong
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 46.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_GSINIT                             00000AB2    0000000C =          12. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000AB2  gsinit                             Runtime
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 47.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_GSFINAL                            00000ABE    00000001 =           1. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00/V05.40 + sdld,  page 48.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_DATA                               0000C0A0    00000090 =         144. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000C0A0  __cpu                              Runtime
+     0000C0A1  __is_GBA                           Runtime
+     0000C0A2  .mode                              Runtime
+     0000C0A3  .sys_time                          Runtime
+     0000C0A3  _sys_time                          Runtime
+     0000C0A5  .int_0x40                          Runtime
+     0000C0B1  G$nframes$0_0$0                    player
+     0000C0B1  _nframes                           player
+     0000C0B3  G$rate_q16$0_0$0                   player
+     0000C0B3  _rate_q16                          player
+     0000C0B7  G$inv_q16$0_0$0                    player
+     0000C0B7  _inv_q16                           player
+     0000C0BB  G$color$0_0$0                      player
+     0000C0BB  _color                             player
+     0000C0BC  G$audio$0_0$0                      player
+     0000C0BC  _audio                             player
+     0000C0BD  G$cgb$0_0$0                        player
+     0000C0BD  _cgb                               player
+     0000C0BE  G$hdr_abank$0_0$0                  player
+     0000C0BE  _hdr_abank                         player
+     0000C0C0  G$hdr_aptr$0_0$0                   player
+     0000C0C0  _hdr_aptr                          player
+     0000C0C2  G$hdr_aticks$0_0$0                 player
+     0000C0C2  _hdr_aticks                        player
+     0000C0C6  G$cur_bank$0_0$0                   player
+     0000C0C6  _cur_bank                          player
+     0000C0C8  G$gbv_ticks$0_0$0                  player
+     0000C0C8  _gbv_ticks                         player
+     0000C0CA  G$gbv_swaps$0_0$0                  player
+     0000C0CA  _gbv_swaps                         player
+     0000C0CC  G$gbv_onscreen$0_0$0               player
+     0000C0CC  _gbv_onscreen                      player
+     0000C0CE  G$gbv_flip_at$0_0$0                player
+     0000C0CE  _gbv_flip_at                       player
+     0000C0D0  G$gbv_t0$0_0$0                     player
+     0000C0D0  _gbv_t0                            player
+     0000C0D2  G$gbv_loops$0_0$0                  player
+     0000C0D2  _gbv_loops                         player
+     0000C0D4  G$gbv_pending$0_0$0                player
+     0000C0D4  _gbv_pending                       player
+     0000C0D5  G$gbv_restart$0_0$0                player
+     0000C0D5  _gbv_restart                       player
+     0000C0D6  G$gbv_shown$0_0$0                  player
+     0000C0D6  _gbv_shown                         player
+     0000C0D8  G$pal_next$0_0$0                   player
+     0000C0D8  _pal_next                          player
+     0000C118  G$a_bank$0_0$0                     player
+     0000C118  _a_bank                            player
+     0000C11A  G$a_ptr$0_0$0                      player
+     0000C11A  _a_ptr                             player
+ASxxxx Linker V03.00/V05.40 + sdld,  page 49.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_DATA                               0000C0A0    00000090 =         144. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000C11C  G$a_left$0_0$0                     player
+     0000C11C  _a_left                            player
+     0000C120  G$gbv_src$0_0$0                    player
+     0000C120  _gbv_src                           player
+     0000C122  G$gbv_dst$0_0$0                    player
+     0000C122  _gbv_dst                           player
+     0000C124  G$gbv_pairs$0_0$0                  player
+     0000C124  _gbv_pairs                         player
+     0000C126  .int_0x50                          
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 50.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HRAM                               0000FF80    00000013 =          19. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000FF80  .refresh_OAM                       Runtime
+     0000FF90  __current_bank                     Runtime
+     0000FF91  __vbl_done                         Runtime
+     0000FF92  __shadow_OAM_base                  Runtime
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 51.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HEADER_TIM0                        00000000    00000008 =           8. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00/V05.40 + sdld,  page 52.
+
+Files Linked                              [ module(s) ]
+
+/workspace/gb-video/web-rom/player/../../player/gbdk-tool/lib/gb/crt0.o
+                                          [ Runtime ]
+/tmp/lcc27318590.o                        [ player ]
+
+
+Libraries Linked                          [ object file ]
+
+/workspace/gb-video/web-rom/player/../../player/gbdk-tool/lib/gb/gb.lib
+                                          [ sfr.o ]
+/workspace/gb-video/web-rom/player/../../player/gbdk-tool/lib/gb/gb.lib
+                                          [ cgb_palettes.o ]
+/workspace/gb-video/web-rom/player/../../player/gbdk-tool/lib/gb/gb.lib
+                                          [ tim.o ]
+/workspace/gb-video/web-rom/player/../../player/gbdk-tool/lib/gb/gb.lib
+                                          [ tim_common.o ]
+/workspace/gb-video/web-rom/player/../../player/gbdk-tool/lib/sm83/sm83.lib
+                                          [ _memset.o ]
+/workspace/gb-video/web-rom/player/../../player/gbdk-tool/lib/sm83/sm83.lib
+                                          [ memcpy.o ]
+/workspace/gb-video/web-rom/player/../../player/gbdk-tool/lib/sm83/sm83.lib
+                                          [ _mullong.o ]
+/workspace/gb-video/web-rom/player/../../player/gbdk-tool/lib/sm83/sm83.lib
+                                          [ mul.o ]
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 53.
+
+User Base Address Definitions
+
+_DATA=0xC0A0
+_CODE=0x0200
+_HRAM=0xFF80
+ASxxxx Linker V03.00/V05.40 + sdld,  page 54.
+
+User Global Definitions
+
+_shadow_OAM=0xC000
+.STACK=0xE000
+
+
