@@ -2,7 +2,8 @@
 /* GB Studio 4.3.2 sfx_player.c with one addition for gb-video: channel byte 0xFF = "continue in another
  * bank": the next 3 bytes are bank, address lo, address hi; the frame header there is played in the same tick.
  * Also counts played ticks in gbv_atick8 so the video player can follow the sound.
- * This lets a soundtrack longer than one 16 KB bank stream without gaps. Everything else is unchanged. */
+ * This lets a soundtrack longer than one 16 KB bank stream without gaps. Also (buzz fix) while the wave channel is
+ * reloaded, the noise channel held at the wave's average level (8, set up by gbvideo.c) fills in. */
 
 #include <gbdk/platform.h>
 #include <stdint.h>
@@ -79,9 +80,12 @@ lbl:
         cp #7
         jr z, 5$                    ; terminator
 
+        ld a, #0x80                 ; gb-video buzz fix: retrigger the held noise channel (level 8, see gbvideo.c)
+        ldh (_NR44_REG), a
         ldh a, (_NR51_REG)
         ld c, a
-        and #0b10111011
+        and #0b10111011             ; wave channel out of the mix while it is reloaded ...
+        or #0b10001000              ; ... and the level-8 noise filler in for that gap
         ldh (_NR51_REG), a
 
         xor a
@@ -104,11 +108,15 @@ lbl:
         ldh (_NR32_REG),a
         xor a                       ; low freq bits are zero
         ldh (_NR33_REG),a
-        ld a, #0xC7                 ; start; no loop; high freq bits are 111
+        ld a, #0x87                 ; start; length counter OFF (gb-video: a late tick must not let the channel
+                                    ; time out and drop to 0 before the retrigger); high freq bits are 111
         ldh (_NR34_REG),a
 
 9$:
         ld a, c
+        or #0b10001000              ; wave channel back in (filler still in: the wave channel restarts a few
+        ldh (_NR51_REG), a          ; cycles after the trigger write) ...
+        and #0b01110111             ; ... then the noise filler out until the next reload gap
         ldh (_NR51_REG), a
 
         jr 4$

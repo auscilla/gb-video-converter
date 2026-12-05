@@ -247,6 +247,18 @@ static void gbv_hb16n(const UBYTE *src, UBYTE *dst, UWORD n) NONBANKED {
     }
 }
 
+#if GBV_AUDIO
+/* Buzz fix (256 Hz): to load wave RAM the sound player must switch the wave channel off for ~80 M-cycles every tick
+ * (1/256 s). GB Studio's player (binjgb) outputs 0 for a channel that is off, and GB Studio's sfx player also takes the
+ * channel out of the mix (NR51) for that time, so the output fell from the wave's average level to 0 256 times a second:
+ * a pulse train, i.e. a loud 256 Hz buzz with all its harmonics. The samples are encoded around 8 (app.js), and the
+ * noise channel is held at a constant 8 for the gap instead: clock shift 15 never clocks the LFSR (binjgb, hardware),
+ * and it is retriggered every tick so mGBA never clocks it either; a short fast-clocked start sets mGBA's held sample
+ * to 1 x volume. sfx_player.c swaps the wave channel for it in NR51 only during the reload. */
+#define GBV_FILL_INIT() do { NR41_REG = 0x00; NR42_REG = 0x80; NR43_REG = 0x00; NR44_REG = 0x80; \
+        __asm__("nop\n nop\n nop\n nop\n nop\n nop\n nop\n nop"); NR43_REG = 0xF0; NR44_REG = 0x80; } while (0)
+#endif
+
 static void gbv_vbl(void) NONBANKED {
     gbv_ticks++;
 #if GBV_AUDIO
@@ -265,7 +277,7 @@ static void gbv_vbl(void) NONBANKED {
         if (gbv_rebase) {
             gbv_t0 += gbv_flip_at; gbv_rebase = 0;
 #if GBV_AUDIO
-            sfx_set_sample(gbv_abank, gbv_aptr);    /* restart the soundtrack with frame 0 */
+            GBV_FILL_INIT(); sfx_set_sample(gbv_abank, gbv_aptr);    /* restart the soundtrack with frame 0 */
             gbv_aclock = 0;
 #endif
         }
@@ -323,6 +335,7 @@ void gbvideo_update(void) BANKED {
         CRITICAL {
             gbv_t0 = gbv_ticks;
 #if GBV_AUDIO
+            GBV_FILL_INIT();
             sfx_set_sample(gbv_abank, gbv_aptr);
             gbv_aclock = 0;
 #endif
