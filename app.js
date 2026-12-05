@@ -2,6 +2,7 @@
 'use strict';
 const W = 160, H = 144, TW = 20, TH = 18, BANK = 16384, DMG_HZ = 4194304 / 70224;
 const MAX_BANKS = 256, BASE_BANKS = 4;
+const AUDIO_HZ = 8192, TICK_HZ = 256, TICK_BYTES = 18, TICKS_PER_CHUNK = 877;   // GB Studio sfx: 32 4-bit samples per 1/256 s
 const GREENS = [[224, 248, 208], [136, 192, 112], [52, 104, 86], [8, 24, 32]];
 const BAYER4 = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]].map(r => r.map(v => (v + 0.5) / 16 - 0.5));
 const $ = id => document.getElementById(id);
@@ -44,6 +45,27 @@ async function decode(file, start, duration, fps) {
   URL.revokeObjectURL(url);
   frames.rgb = rgbs;
   return frames;
+}
+
+/* ---------- audio: decode in the browser, resample to 8192 Hz mono, 4-bit (see AUDIO_FORMAT.md) ---------- */
+async function decodeAudio(file, start, seconds) {
+  const buf = await file.arrayBuffer();
+  const ctx = new OfflineAudioContext(1, 1, AUDIO_HZ);           // decodeAudioData resamples to 8192 Hz
+  const ab = await ctx.decodeAudioData(buf);
+  const n = Math.round(seconds * AUDIO_HZ), s0 = Math.round(start * AUDIO_HZ), out = new Float32Array(n);
+  for (let c = 0; c < ab.numberOfChannels; c++) {
+    const d = ab.getChannelData(c);
+    for (let i = 0; i < n && s0 + i < d.length; i++) out[i] += d[s0 + i] / ab.numberOfChannels;
+  }
+  return out;
+}
+
+function encodeAudio(pcm, ticks) {
+  // normalise to the 99.9th percentile peak, then 4-bit unsigned (8 = silence)
+  const a = Array.from(pcm, Math.abs).sort((x, y) => x - y), peak = Math.max(1e-4, a[Math.floor(a.length * 0.999)] || 0);
+  const s = new Uint8Array(ticks * 32).fill(8);
+  for (let i = 0; i < s.length && i < pcm.length; i++) s[i] = Math.max(0, Math.min(15, Math.round(7.5 + 7.5 * pcm[i] / peak)));
+  return s;   // one 4-bit sample per byte
 }
 
 /* ---------- levels: one contrast stretch for the whole clip (1st..99th percentile) ---------- */
@@ -169,7 +191,7 @@ function uuid() {
 }
 
 /* ---------- GB Studio project zip (same layout as gbvideo.py) ---------- */
-async function buildZip(name, recs, firstPng, opts) {
+async function buildZip(name, recs, firstPng, opts, audio) {
   const zip = new JSZip(), root = zip.folder(name);
   const files = await (await fetch('template/manifest.json')).json();
   const dec = new TextDecoder(), tpl = {};
@@ -186,6 +208,12 @@ async function buildZip(name, recs, firstPng, opts) {
     romFilename: name, defaultSceneTypeId: 'GBVIDEO', musicDriver: 'huge' });
   st.defaultPlayerSprites = {}; for (const k of ['TOPDOWN', 'PLATFORM', 'ADVENTURE', 'SHMUP', 'POINTNCLICK', 'LOGO', 'GBVIDEO']) st.defaultPlayerSprites[k] = spriteId;
   tpl['project/settings.gbsres'] = JSON.stringify(st, null, 2);
+  if (audio) {   // sound on: player + GB Studio sfx player with the gb-video additions (sound off: v1 files unchanged)
+    for (const [f, dst] of [['gbvideo.c', 'plugins/gbvideo/engine/src/states/gbvideo.c'], ['sfx_player.c', 'plugins/gbvideo/engine/src/core/sfx_player.c']]) {
+      const r = await fetch('template-audio/' + f); if (!r.ok) throw new Error('missing template-audio file ' + f);
+      tpl[dst] = new Uint8Array(await r.arrayBuffer()); if (!files.includes(dst)) files.push(dst);
+    }
+  }
   for (const f of files) root.file(f, tpl[f]);
   root.file('assets/backgrounds/video_first_frame.png', firstPng);
   root.file('assets/backgrounds/video_first_frame.png.gbsres', JSON.stringify({ _resourceType: 'background', id: bgId,
@@ -197,7 +225,10 @@ async function buildZip(name, recs, firstPng, opts) {
     script: [], playerHit1Script: [], playerHit2Script: [], playerHit3Script: [], collisions: '' }, null, 2));
   const rate = Math.round(opts.fps / DMG_HZ * 65536);
   root.file('plugins/gbvideo/engine/include/gbv_data.h', `#ifndef GBV_DATA_H\n#define GBV_DATA_H\n#define GBV_NFRAMES ${nframes}u\n` +
-    `#define GBV_RATE_Q16 ${rate}ul  /* ${opts.fps} fps / ${DMG_HZ.toFixed(4)} Hz * 65536 */\n#define GBV_LOOP 1\n#endif\n`);
+    `#define GBV_RATE_Q16 ${rate}ul  /* ${opts.fps} fps / ${DMG_HZ.toFixed(4)} Hz * 65536 */\n` + (audio ?
+    `#define GBV_INV_Q16 ${Math.round(DMG_HZ / opts.fps * 65536)}ul  /* VBlanks per frame * 65536 */\n` +
+    `#define GBV_TPF_Q12 ${Math.round(256 / opts.fps * 4096)}ul  /* sound ticks per frame * 4096 */\n#define GBV_TRATE_Q16 ${Math.round(opts.fps * 256)}ul  /* frames per sound tick * 65536 */\n#define GBV_AUDIO 1\n` : '') +
+    `#define GBV_LOOP 1\n#endif\n`);
   const chunks = []; let cur = [], size = 0;
   recs.forEach((r, i) => { if (cur.length && size + r.length > BANK - 512) { chunks.push(cur); cur = []; size = 0; } cur.push(i); size += r.length; });
   if (cur.length) chunks.push(cur);
@@ -217,8 +248,32 @@ async function buildZip(name, recs, firstPng, opts) {
   L.push('const far_ptr_t gbv_index[] = {');
   for (let i = 0; i < nframes; i++) L.push(`  { .bank = (UBYTE)&__bank_gbv_c${pad(owner[i])}, .ptr = (void *)gbv_f${pad(i)} },`);
   L.push('};');
+  let achunks = 0;
+  if (audio) {   // soundtrack in GB Studio's sfx format: per 1/256 s tick [0x01][0x06][16 bytes = 32 4-bit samples]
+    const ticks = audio.length / 32; achunks = Math.ceil(ticks / TICKS_PER_CHUNK);
+    for (let c = 0; c < achunks; c++) {
+      const t0 = c * TICKS_PER_CHUNK, t1 = Math.min(ticks, t0 + TICKS_PER_CHUNK), last = c === achunks - 1;
+      const body = [];
+      for (let t = t0; t < t1; t++) {
+        body.push(1, 6);
+        for (let k = 0; k < 16; k++) body.push((audio[t * 32 + k * 2] << 4) | audio[t * 32 + k * 2 + 1]);
+      }
+      body.push(1); if (last) body.push(7);   // last: terminator; else frame header + 0xFF jump below
+      const rows = []; for (let k = 0; k < body.length; k += 32) rows.push(body.slice(k, k + 32).map(hex).join(','));
+      const A = ['#pragma bank 255', '#include <gbdk/platform.h>', '#include "bankdata.h"', `BANKREF(gbv_a${pad(c)})`];
+      if (last) A.push(`const unsigned char gbv_a${pad(c)}[${body.length}] = {\n${rows.join(',\n')}\n};`);
+      else {
+        A.push(`BANKREF_EXTERN(gbv_a${pad(c + 1)})`, `extern const unsigned char gbv_a${pad(c + 1)}[];`);
+        A.push(`const struct { unsigned char d[${body.length}]; unsigned char op; unsigned char bank; const void *ptr; } gbv_a${pad(c)} = {\n{${rows.join(',\n')}},\n` +
+          `0xFF, (unsigned char)&__bank_gbv_a${pad(c + 1)}, (const void *)gbv_a${pad(c + 1)} };`);
+      }
+      root.file(`plugins/gbvideo/engine/src/gbv_data/gbv_a${pad(c)}.c`, A.join('\n') + '\n');
+    }
+    L.push('BANKREF(gbv_audio_ref)', 'BANKREF_EXTERN(gbv_a0000)', 'extern const unsigned char gbv_a0000[];',
+      'const far_ptr_t gbv_audio_ref = { .bank = (UBYTE)&__bank_gbv_a0000, .ptr = (void *)gbv_a0000 };');
+  }
   root.file('plugins/gbvideo/engine/src/gbv_data/gbv_index.c', L.join('\n') + '\n');
-  return { blob: await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' }), chunks: chunks.length };
+  return { blob: await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' }), chunks: chunks.length + achunks };
 }
 
 
@@ -303,7 +358,7 @@ function colorFrame(rgb, lv, prev, dither, strength) {
 /* ---------- audio hook (matches AUDIO_FORMAT.md / AUDIO_HOOK.md) ---------- */
 /* Kris's encodeAudio() output is one 4-bit sample per byte, length ticks*32, ticks = round(nframes/fps*256).
  * packAudioForRom packs that into the standalone ROM stream: 16 bytes/tick, 1024 ticks per 16 KB bank.
- * The current UI has no audio checkbox; pass null (or omit) and the ROM sets flag bit 0 = 0 and allocates no audio banks.
+ * With the audio checkbox off, result.audio is null: the ROM sets flag bit 0 = 0 and allocates no audio banks.
  * When audio is present, the budget is 4096 packed bytes per second (16 * 256 Hz), not a per-frame pad. */
 function packAudioForRom(samples) {
   if (!samples || !samples.length) return null;
@@ -433,6 +488,8 @@ $('convert').onclick = async () => {
   const start = Math.max(0, +$('start').value || 0), duration = Math.max(0.1, +$('duration').value || 10);
   const fps = Math.min(30, Math.max(1, +$('fps').value || 15)), dither = $('dither').value;
   const budget = Math.min(192, Math.max(16, Math.round(+$('budget').value || 192)));
+  const wantAudio = $('audio').checked;
+  $('cost').textContent = '';
   $('convert').disabled = true; $('download').disabled = true; $('dlgb').disabled = true; $('dlgbc').disabled = true; result = null;
   if (previewTimer) clearInterval(previewTimer);
   $('thumbs').innerHTML = '';
@@ -442,13 +499,20 @@ $('convert').onclick = async () => {
     if (frames.length === 1) { frames.push(frames[0]); frames.rgb.push(frames.rgb[0]); }
     if (frames.length % 2) { frames.pop(); frames.rgb.pop(); } // even count keeps the A/B buffers alternating on loop
     const lv = levels(frames);
+    let pcm = null, audioNote = '';
+    if (wantAudio) {
+      status('Decoding audio...'); await tick();
+      try { pcm = await decodeAudio(file, start, frames.length / fps); }
+      catch (e) { audioNote = ' No audio: this browser could not decode an audio track in this file.'; }
+    }
+    const audioBanks = nfr => pcm ? Math.ceil(Math.round(nfr / fps * TICK_HZ) / TICKS_PER_CHUNK) : 0;
     const rand = rng(1), recs = [], images = [], ntiles = [];
     let banks = BASE_BANKS + 1, fill = 0, warn = '';
     for (let i = 0; i < frames.length; i++) {
       const { uniq, map } = reduceTiles(toTiles(quantize(frames[i], dither, 0.8)), budget, rand);
       const rec = encode(uniq, map, i & 1);
       if (fill + rec.length > BANK - 512) { banks++; fill = 0; }
-      if (banks >= MAX_BANKS) { const keep = i - (i % 2); recs.length = keep; images.length = keep; ntiles.length = keep; warn = ` Cart full (4 MB): kept ${keep} frames.`; break; }
+      if (pcm ? banks + audioBanks(i + 1) >= MAX_BANKS : banks >= MAX_BANKS) { const keep = i - (i % 2); recs.length = keep; images.length = keep; ntiles.length = keep; warn = pcm ? ` WARNING: cart full (4 MB incl. audio): trimmed to ${keep} frames (${(keep / fps).toFixed(1)} s).` : ` Cart full (4 MB): kept ${keep} frames.`; break; }
       fill += rec.length; recs.push(rec); images.push(frameImage(uniq, map)); ntiles.push(uniq.length);
       if (i % 3 === 0) { status(`Converting frame ${i + 1}/${frames.length}...`); await tick(); }
     }
@@ -456,14 +520,20 @@ $('convert').onclick = async () => {
     const firstPng = await new Promise(r => cv.toBlob(r, 'image/png'));
     let name = file.name.replace(/\.[^.]*$/, '').toLowerCase().replace(/[^a-z0-9]/g, '_').replace(/^_+|_+$/g, '').slice(0, 24) || 'video';
     status('Building GB Studio project zip...'); await tick();
-    const { blob, chunks } = await buildZip(name, recs, firstPng, { fps, budget, dither });
+    const ticks = Math.round(recs.length / fps * TICK_HZ), audio = pcm ? encodeAudio(pcm, ticks) : null;
+    const { blob, chunks } = await buildZip(name, recs, firstPng, { fps, budget, dither }, audio);
     const bytes = recs.reduce((s, r) => s + r.length, 0), estBanks = BASE_BANKS + chunks + 1;
+    const abytes = audio ? ticks * TICK_BYTES : 0, perSec = (bytes + abytes) / (recs.length / fps);
+    const perBank = Math.max(1, Math.floor((BANK - 512) / (bytes / recs.length)));      // whole frames per 16 KB bank
+    const fitSec = (MAX_BANKS - BASE_BANKS - 1) / (fps / perBank + (audio ? TICK_HZ / TICKS_PER_CHUNK : 0));
     const romKb = Math.pow(2, Math.ceil(Math.log2(Math.max(estBanks, 2)))) * 16;
-    result = { blob, name, recs, fps, dither, budget, lv, rgb: frames.rgb.slice(0, recs.length), audio: null, roms: {}, frames: recs.length, maxTiles: Math.max(...ntiles), avgTiles: ntiles.reduce((a, b) => a + b, 0) / ntiles.length, bytes, romKb };
-    window.gbvResult = { name, frames: recs.length, fps, seconds: recs.length / fps, maxTiles: result.maxTiles,
+    result = { blob, name, recs, fps, dither, budget, lv, rgb: frames.rgb.slice(0, recs.length), audio, roms: {}, frames: recs.length, maxTiles: Math.max(...ntiles), avgTiles: ntiles.reduce((a, b) => a + b, 0) / ntiles.length, bytes, romKb };
+    window.gbvResult = { audio: !!audio, audioBytes: abytes, audioTicks: audio ? ticks : 0, fitSeconds4MB: Math.round(fitSec), name, frames: recs.length, fps, seconds: recs.length / fps, maxTiles: result.maxTiles,
       avgTiles: result.avgTiles, videoBytes: bytes, estRomKb: romKb, zipBytes: blob.size, ms: Math.round(performance.now() - t0) };
     status(`Done: ${recs.length} frames (${(recs.length / fps).toFixed(1)} s at ${fps} fps), up to ${result.maxTiles} tiles/frame, ` +
-      `estimated ROM ${romKb} KB, zip ${(blob.size / 1024).toFixed(0)} KB.${warn}`);
+      `estimated ROM ${romKb} KB, zip ${(blob.size / 1024).toFixed(0)} KB.${warn}${audioNote}`);
+    $('cost').textContent = `Size: video ${(bytes / 1024).toFixed(0)} KB + audio ${(abytes / 1024).toFixed(0)} KB = ${((bytes + abytes) / 1024).toFixed(0)} KB ` +
+      `(${(perSec / 1024).toFixed(1)} KB per second; about ${Math.round(fitSec)} s fit in a 4 MB cart with these settings).`;
     $('download').disabled = false; $('dlgb').disabled = false; $('dlgbc').disabled = false;
     const pctx = $('preview').getContext('2d'); let k = 0;
     previewTimer = setInterval(() => { pctx.putImageData(images[k], 0, 0); k = (k + 1) % images.length; }, 1000 / fps);

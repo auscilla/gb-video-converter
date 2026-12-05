@@ -20,10 +20,12 @@
 #include <string.h>
 
 #define LEAD 4u
+#define EARLY 1u      /* a ready frame may flip up to 1 VBlank before its due VBlank, so the occasional 3-VBlank
+                         gap in the 15 fps schedule (59.73/15 = 3.98) never leaves the picture behind the sound */
 #define rB0 (*(volatile uint8_t *)0x2000)
 #define rB1 (*(volatile uint8_t *)0x3000)
 
-uint16_t nframes; uint32_t rate_q16, inv_q16; uint8_t color, audio, cgb;
+uint16_t nframes; uint32_t rate_q16, inv_q16; uint8_t color, audio, cgb, fast;
 uint16_t hdr_abank, hdr_aptr; uint32_t hdr_aticks;
 
 volatile uint16_t cur_bank;
@@ -94,6 +96,175 @@ __asm
 __endasm;
 }
 
+/* GBC double speed: 16-byte bursts. Same sync; the mode 0 + mode 2 window is 142 M-cycles at double speed and a
+ * 16-byte burst ends <= ~106 M-cycles after the mode 3 -> 0 edge. gbv_pairs = number of 16-byte bursts here. */
+static void gbv_copy16(void) __naked {
+__asm
+    ld hl, #_gbv_src
+    ld a, (hl+)
+    ld e, a
+    ld d, (hl)
+    ld hl, #_gbv_pairs
+    ld a, (hl+)
+    ld c, a
+    ld b, (hl)
+    ld hl, #_gbv_dst
+    ld a, (hl+)
+    ld h, (hl)
+    ld l, a
+    inc b
+    inc c
+    jr 9$
+1$:
+    di
+2$:
+    ldh a, (0x41)
+    and #0x03
+    cp #0x01
+    jr z, 4$
+    cp #0x03
+    jr nz, 2$
+3$:
+    ldh a, (0x41)
+    and #0x03
+    jr nz, 3$
+5$:
+    .rept 16
+    ld a, (de)
+    inc de
+    ld (hl+), a
+    .endm
+    ei
+9$:
+    dec c
+    jr nz, 1$
+    dec b
+    jr nz, 1$
+    ret
+4$:
+    ldh a, (0x44)
+    cp #152
+    jr nc, 2$
+    cp #144
+    jr c, 2$
+    jr 5$
+__endasm;
+}
+
+/* DMG: 16 bytes per HBlank with the stack-pop technique of GBDK's hblank_copy_vram (4 bytes preloaded, HALT until the
+ * mode 0 STAT interrupt, then 16 writes inside mode 0 + mode 2). Unlike the GBDK routine it clears only the LCD bit of IF,
+ * so timer (audio) and VBlank requests raised meanwhile stay pending and run right after; each call is <= 8 lines and
+ * ends before line 144, so the VBlank flip is never delayed. gbv_pairs = number of 16-byte chunks (1..8). */
+/* Clearing the LCD bit of IF is a read-modify-write, so a timer request landing in that window would be lost. A chunk is
+ * far shorter than one 256 Hz tick, so if TIMA wrapped during the chunk and IF.2 is clear, the request is put back. */
+uint16_t gbv_sp_save; uint8_t gbv_ie_save, gbv_stat_save, gbv_cnt, gbv_tima0;
+static void gbv_hb16(void) __naked {
+__asm
+0$:
+    di
+    ldh a, (0x44)                   ; re-check LY with interrupts off: an ISR between the C check and here could
+    cp #134                         ; otherwise push the chunk into VBlank (no mode 0 there) and delay the flip
+    jr c, 3$
+    ei
+    jr 0$
+3$:
+    ldh a, (0x05)
+    ld (_gbv_tima0), a
+    ld hl, #0xFFFF
+    ld a, (hl)
+    ld (_gbv_ie_save), a
+    ld (hl), #0x02
+    ldh a, (0x41)
+    ld (_gbv_stat_save), a
+    ld a, #0x08
+    ldh (0x41), a
+    ld a, (_gbv_pairs)
+    ld (_gbv_cnt), a
+    ld (_gbv_sp_save), sp
+    ld hl, #_gbv_src
+    ld a, (hl+)
+    ld h, (hl)
+    ld l, a
+    ld sp, hl
+    ld hl, #_gbv_dst
+    ld a, (hl+)
+    ld h, (hl)
+    ld l, a
+1$:
+    pop de
+    pop bc
+    ldh a, (0x0F)
+    and #0xFD
+    ldh (0x0F), a
+    ld a, e
+    halt
+    nop
+    ld (hl+), a
+    ld a, d
+    ld (hl+), a
+    ld a, c
+    ld (hl+), a
+    ld a, b
+    ld (hl+), a
+    .rept 5
+    pop de
+    ld a, e
+    ld (hl+), a
+    ld a, d
+    ld (hl+), a
+    .endm
+    pop de
+    ld a, e
+    ld (hl+), a
+    ld (hl), d
+    inc hl
+    ld a, (_gbv_cnt)
+    dec a
+    ld (_gbv_cnt), a
+    jr nz, 1$
+    ld hl, #_gbv_sp_save
+    ld a, (hl+)
+    ld h, (hl)
+    ld l, a
+    ld sp, hl
+    ld a, (_gbv_stat_save)
+    ldh (0x41), a
+    ldh a, (0x0F)
+    and #0xFD
+    ldh (0x0F), a
+    ldh a, (0x05)
+    ld b, a
+    ld a, (_gbv_tima0)
+    cp b
+    jr c, 2$
+    jr z, 2$
+    ldh a, (0x0F)
+    or #0x04
+    ldh (0x0F), a
+2$:
+    ld a, (_gbv_ie_save)
+    ldh (0xFF), a
+    ei
+    ret
+__endasm;
+}
+
+static void hb16(const uint8_t *src, uint8_t *dst, uint16_t n) {
+    uint8_t k, ly;
+    while (n) {
+        do { ly = LY_REG; } while (ly > 133u);      /* 8 lines from here end before line 143 */
+        k = n > 8u ? 8u : (uint8_t)n;
+        gbv_src = src; gbv_dst = dst; gbv_pairs = k; gbv_hb16();
+        src += (uint16_t)k << 4; dst += (uint16_t)k << 4; n -= k;
+    }
+}
+
+static void vcopy(const uint8_t *src, uint8_t *dst, uint16_t bytes) {
+    gbv_src = src; gbv_dst = dst;
+    if (fast) { gbv_pairs = (bytes + 15u) >> 4; gbv_copy16(); }
+    else { gbv_pairs = (bytes + 7u) >> 3; gbv_copy8(); }
+}
+
 static void load_pal(void) __naked {
 __asm
     ld a, #0x80
@@ -114,7 +285,7 @@ __endasm;
 
 static void vbl(void) {
     gbv_ticks++;
-    if (gbv_pending && (uint16_t)(gbv_ticks - gbv_t0) >= gbv_flip_at) {
+    if (gbv_pending && (uint16_t)(gbv_ticks - gbv_t0 + EARLY) >= gbv_flip_at) {
         if (gbv_pending == 2) LCDC_REG |= (LCDCF_BG8000 | LCDCF_BG9C00);
         else LCDC_REG &= (uint8_t)~(LCDCF_BG8000 | LCDCF_BG9C00);
         if (color && cgb) load_pal();
@@ -151,7 +322,7 @@ static uint16_t sched(uint16_t n) { return (uint16_t)(((uint32_t)n * inv_q16 + 6
 
 static void rows(const uint8_t *p, uint8_t *map) {
     uint8_t r;
-    for (r = 0; r != 18; r++) { gbv_src = p; gbv_dst = map; gbv_pairs = 3; gbv_copy8(); p += 20; map += 32; }
+    for (r = 0; r != 18; r++) { vcopy(p, map, 20); p += 20; map += 32; }   /* cols 20+ are off screen */
 }
 
 static void upload(uint16_t n) {
@@ -163,9 +334,11 @@ static void upload(uint16_t n) {
     p = (const uint8_t *)(e[2] | ((uint16_t)e[3] << 8));
     setbank(e[0] | ((uint16_t)e[1] << 8));
     nlo = p[0]; nhi = p[1]; p += 2;
-    gbv_src = p; gbv_dst = odd ? (uint8_t *)0x8000 : (uint8_t *)0x9000; gbv_pairs = (uint16_t)nlo << 1; gbv_copy8();
+    if (fast) vcopy(p, odd ? (uint8_t *)0x8000 : (uint8_t *)0x9000, (uint16_t)nlo << 4);
+    else hb16(p, odd ? (uint8_t *)0x8000 : (uint8_t *)0x9000, nlo);
     p += (uint16_t)nlo << 4;
-    if (nhi) { gbv_src = p; gbv_dst = odd ? (uint8_t *)0x8C00 : (uint8_t *)0x8800; gbv_pairs = (uint16_t)nhi << 1; gbv_copy8(); }
+    if (nhi) { if (fast) vcopy(p, odd ? (uint8_t *)0x8C00 : (uint8_t *)0x8800, (uint16_t)nhi << 4);
+               else hb16(p, odd ? (uint8_t *)0x8C00 : (uint8_t *)0x8800, nhi); }
     p += (uint16_t)nhi << 4;
     rows(p, map); p += 360;
     if (color && cgb) {
@@ -183,6 +356,7 @@ void main(void) {
     uint8_t i;
     cgb = (_cpu == CGB_TYPE);
     DISPLAY_OFF;
+    if (cgb) { cpu_fast(); fast = 1; }   /* GBC: double speed for the CPU (LCD, APU and the 8192 Hz sample rate are unchanged) */
     setbank(1);
     h = (const uint8_t *)0x4000;
     nframes = h[4] | ((uint16_t)h[5] << 8);
@@ -198,7 +372,8 @@ void main(void) {
     }
     BGP_REG = 0xE4; SCX_REG = 0; SCY_REG = 0;
     NR52_REG = 0x80; NR50_REG = 0x77; NR51_REG = 0x44;
-    TMA_REG = 0xF0; TAC_REG = 0x04;    /* 4096 Hz / 16 = 256 Hz */
+    if (fast) { TMA_REG = 0xE0; TAC_REG = 0x04; }   /* double speed: 8192 Hz / 32 = 256 Hz */
+    else { TMA_REG = 0xF0; TAC_REG = 0x04; }        /* 4096 Hz / 16 = 256 Hz */
     LCDC_REG = LCDCF_ON | LCDCF_BGON;  /* 8800 tiles, map 9800 = buffer A */
     CRITICAL { add_VBL(vbl); add_TIM(tim); }
     set_interrupts(VBL_IFLAG | TIM_IFLAG);
