@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gb-video converter: video to GB Studio (Game Boy DMG)</title>
+<title>gb-video converter: video to Game Boy (GB Studio project, .gb and .gbc ROMs)</title>
 <style>
  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; color: #1d2a22; background: #f4f8ef; }
  h1 { font-size: 1.4em; margin-bottom: 4px; }
@@ -11,7 +11,7 @@
  fieldset { border: 1px solid #b8c8b0; border-radius: 6px; margin: 12px 0; }
  label { display: inline-block; margin: 6px 14px 6px 0; }
  input[type=number] { width: 80px; }
- button { font-size: 1em; padding: 6px 14px; margin-right: 8px; }
+ button { font-size: 1em; padding: 6px 14px; margin-right: 8px; margin-top: 4px; }
  #status { margin: 10px 0; min-height: 1.4em; }
  #preview { image-rendering: pixelated; width: 320px; height: 288px; background: #e0f8d0; border: 1px solid #889; }
  #thumbs canvas { image-rendering: pixelated; width: 80px; height: 72px; margin: 2px; border: 1px solid #ccc; }
@@ -20,7 +20,8 @@
 </head>
 <body>
 <h1>gb-video converter</h1>
-<p>Converts a video into a GB Studio 4.3.2 project for the original Game Boy (DMG, 4 shades, 160&times;144) that plays it full screen.
+<p>Converts a video into a GB Studio 4.3.2 project for the original Game Boy (DMG, 4 shades, 160&times;144) that plays it full screen,
+or straight into a ROM: a 4-shade <b>.gb</b> that runs on every Game Boy model, or a <b>.gbc</b> in colour for the Game Boy Color.
 Everything runs in your browser; nothing is uploaded.</p>
 <p class="rights">Only convert footage you have the rights to.</p>
 <fieldset>
@@ -33,12 +34,18 @@ Everything runs in your browser; nothing is uploaded.</p>
 </fieldset>
 <button id="convert" disabled>Convert</button>
 <button id="download" disabled>Download GB Studio project (.zip)</button>
+<button id="dlgb" disabled>Download .gb ROM</button>
+<button id="dlgbc" disabled>Download .gbc ROM (colour)</button>
 <div id="status">Pick a video file.</div>
 <canvas id="preview" width="160" height="144"></canvas>
 <div id="thumbs"></div>
 <p><small>192 tiles plays at about 15 fps; 128 tiles at about 20 fps. A 4 MB cart holds about 67 s at 192 tiles/15 fps.
 The zip is a GB Studio project (no ROM): unzip it, open the <code>.gbsproj</code> in GB Studio 4.3.2 and press Play or Export.
-No audio.</small></p>
+This build of the project zip has no audio (same as the v1 converter).<br>
+The .gb and .gbc buttons build a ready-to-run MBC5 ROM in the browser (a small prebuilt player plus your frames; header and checksums fixed, size padded to a power of two).
+The .gb is 4-shade grey on every model (CGB flag 0x80, compatible). The .gbc picks 8 palettes of 4 colours for each frame and gives every 8&times;8 tile the best one (the GBC limit); it is CGB-only (flag 0xC0) and shows colour on a Game Boy Color or GBA.
+Both play the same clip at the same rate as the project and loop forever. If the cart would exceed 4 MB, frames are trimmed with a warning.
+An audio hook is reserved in the ROM header and player (see AUDIO_HOOK.md) so a later drop-in can add 8192 Hz 4-bit wave-channel audio.</small></p>
 <script src="vendor/jszip.min.js"></script>
 <script src="app.js"></script>
 </body>

@@ -30,17 +30,19 @@ async function decode(file, start, duration, fps) {
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d', { willReadFrequently: true });
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-  const frames = [];
+  const frames = [], rgbs = [];
   for (let i = 0; i < n; i++) {
     const t = start + i / fps;
     await new Promise(res => { video.onseeked = res; video.currentTime = Math.min(t, Math.max(0, total - 0.001)); });
     ctx.drawImage(video, sx, sy, sw, sh, 0, 0, W, H);
     const d = ctx.getImageData(0, 0, W, H).data, g = new Float32Array(W * H);
-    for (let p = 0; p < W * H; p++) g[p] = (0.299 * d[p * 4] + 0.587 * d[p * 4 + 1] + 0.114 * d[p * 4 + 2]) / 255;
-    frames.push(g);
+    const rgb = new Uint8Array(W * H * 3);
+    for (let p = 0; p < W * H; p++) { g[p] = (0.299 * d[p * 4] + 0.587 * d[p * 4 + 1] + 0.114 * d[p * 4 + 2]) / 255; rgb[p * 3] = d[p * 4]; rgb[p * 3 + 1] = d[p * 4 + 1]; rgb[p * 3 + 2] = d[p * 4 + 2]; }
+    frames.push(g); rgbs.push(rgb);
     if (i % 5 === 0) { status(`Decoding frame ${i + 1}/${n}...`); await tick(); }
   }
   URL.revokeObjectURL(url);
+  frames.rgb = rgbs;
   return frames;
 }
 
@@ -50,8 +52,9 @@ function levels(frames) {
   for (let i = 0; i < frames.length; i += step) for (let p = 0; p < W * H; p += 7) s.push(frames[i][p]);
   s.sort((x, y) => x - y);
   const lo = s[Math.floor(s.length * 0.01)], hi = s[Math.floor(s.length * 0.99)];
-  if (hi - lo < 1e-3) return;
+  if (hi - lo < 1e-3) return { lo: 0, hi: 1 };
   for (const f of frames) for (let p = 0; p < f.length; p++) f[p] = Math.min(1, Math.max(0, (f[p] - lo) / (hi - lo)));
+  return { lo, hi };
 }
 
 /* ---------- 4-shade quantize (0 = lightest) ---------- */
@@ -218,23 +221,227 @@ async function buildZip(name, recs, firstPng, opts) {
   return { blob: await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' }), chunks: chunks.length };
 }
 
+
+/* ---------- colour helpers (GBC: 8 palettes x 4 colours, per-tile attribute) ---------- */
+const TILEPIX = Array.from({ length: TH * TW }, (_, t) => {
+  const ty = Math.floor(t / TW), tx = t % TW, ids = [];
+  for (let py = 0; py < 8; py++) for (let px = 0; px < 8; px++) ids.push((ty * 8 + py) * W + tx * 8 + px);
+  return ids;
+});
+const d3 = (a, ai, b, bi) => { const dr = a[ai] - b[bi], dg = a[ai + 1] - b[bi + 1], db = a[ai + 2] - b[bi + 2]; return dr * dr + dg * dg + db * db; };
+const lum = (p, i) => 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2];
+function lumSpread(ids, px) {
+  if (!ids.length) return new Float32Array([31, 31, 31, 21, 21, 21, 10, 10, 10, 0, 0, 0]);
+  let lo = 1e9, hi = -1e9, loid = ids[0], hiid = ids[0];
+  for (const p of ids) { const L = lum(px, p * 3); if (L < lo) { lo = L; loid = p; } if (L > hi) { hi = L; hiid = p; } }
+  const a = [px[hiid * 3], px[hiid * 3 + 1], px[hiid * 3 + 2], px[loid * 3], px[loid * 3 + 1], px[loid * 3 + 2]];
+  return new Float32Array([a[0], a[1], a[2], (a[0] * 2 + a[3]) / 3, (a[1] * 2 + a[4]) / 3, (a[2] * 2 + a[5]) / 3, (a[0] + a[3] * 2) / 3, (a[1] + a[4] * 2) / 3, (a[2] + a[5] * 2) / 3, a[3], a[4], a[5]]);
+}
+function kmeans4(px, ids, seed) {
+  let pal = Float32Array.from(seed);
+  if (!ids.length) return pal;
+  for (let it = 0; it < 4; it++) {
+    const acc = new Float32Array(12), w = new Float32Array(4);
+    for (const p of ids) {
+      let bk = 0, bd = Infinity;
+      for (let k = 0; k < 4; k++) { const d = d3(px, p * 3, pal, k * 3); if (d < bd) { bd = d; bk = k; } }
+      w[bk]++; acc[bk * 3] += px[p * 3]; acc[bk * 3 + 1] += px[p * 3 + 1]; acc[bk * 3 + 2] += px[p * 3 + 2];
+    }
+    for (let k = 0; k < 4; k++) if (w[k]) { pal[k * 3] = acc[k * 3] / w[k]; pal[k * 3 + 1] = acc[k * 3 + 1] / w[k]; pal[k * 3 + 2] = acc[k * 3 + 2] / w[k]; }
+  }
+  return pal;
+}
+function tileCost(px, t, pal) {
+  let s = 0;
+  for (const p of TILEPIX[t]) { let bd = Infinity; for (let k = 0; k < 4; k++) bd = Math.min(bd, d3(px, p * 3, pal, k * 3)); s += bd; }
+  return s;
+}
+
+function colorFrame(rgb, lv, prev, dither, strength) {
+  const den = Math.max(1e-6, lv.hi - lv.lo);
+  const px = new Float32Array(W * H * 3), sc = 31 / 255 / den, off = lv.lo * 255;
+  for (let i = 0; i < px.length; i++) px[i] = Math.min(31, Math.max(0, (rgb[i] - off) * sc));
+  let pals = prev ? prev.map(p => Float32Array.from(p)) : null;
+  if (!pals) {   // seed: 8 groups of tiles by mean colour (k-means++ like, deterministic)
+    const means = TILEPIX.map(ps => { const m = [0, 0, 0]; for (const p of ps) { m[0] += px[p * 3]; m[1] += px[p * 3 + 1]; m[2] += px[p * 3 + 2]; } return m.map(v => v / 64); });
+    const seeds = [0]; const dmin = means.map(m => d3(m, 0, means[0], 0));
+    while (seeds.length < 8) { let b = 0; for (let t = 1; t < 360; t++) if (dmin[t] > dmin[b]) b = t; seeds.push(b); for (let t = 0; t < 360; t++) dmin[t] = Math.min(dmin[t], d3(means[t], 0, means[b], 0)); }
+    const grp = means.map(m => { let bk = 0, bd = Infinity; seeds.forEach((sd, k) => { const d = d3(m, 0, means[sd], 0); if (d < bd) { bd = d; bk = k; } }); return bk; });
+    pals = seeds.map((_, k) => { const ids = []; grp.forEach((g, t) => { if (g === k) ids.push(...TILEPIX[t]); }); return kmeans4(px, ids, lumSpread(ids, px)); });
+  }
+  const assign = new Uint8Array(360), cost = new Float64Array(360);
+  for (let it = 0; it < 3; it++) {
+    for (let t = 0; t < 360; t++) { let bk = 0, bd = Infinity; for (let k = 0; k < 8; k++) { const c = tileCost(px, t, pals[k]); if (c < bd) { bd = c; bk = k; } } assign[t] = bk; cost[t] = bd; }
+    if (it === 2) break;
+    for (let k = 0; k < 8; k++) {
+      const ids = []; for (let t = 0; t < 360; t++) if (assign[t] === k) ids.push(...TILEPIX[t]);
+      if (!ids.length) { let w = 0; for (let t = 1; t < 360; t++) if (cost[t] > cost[w]) w = t; cost[w] = 0; pals[k] = kmeans4(px, TILEPIX[w], lumSpread(TILEPIX[w], px)); }
+      else pals[k] = kmeans4(px, ids, pals[k]);
+    }
+  }
+  // snap to RGB555, colour 0 = lightest (rough grey picture on a DMG if a CGB-compatible ROM is used)
+  const q = pals.map(p => { const cs = [0, 1, 2, 3].map(k => [0, 1, 2].map(j => Math.round(Math.min(31, Math.max(0, p[k * 3 + j]))))); cs.sort((a, b) => lum(b, 0) - lum(a, 0)); return Float32Array.from(cs.flat()); });
+  const idx = new Uint8Array(W * H), err = dither === 'fs' ? Float32Array.from(px) : px;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x, pal = q[assign[(y >> 3) * TW + (x >> 3)]], v = [err[i * 3], err[i * 3 + 1], err[i * 3 + 2]];
+    if (dither === 'ordered') { const step = Math.max(1, (lum(pal, 0) - lum(pal, 9)) / 3), b = BAYER4[y & 3][x & 3] * strength * step; v[0] += b; v[1] += b; v[2] += b; }
+    let bk = 0, bd = Infinity; for (let k = 0; k < 4; k++) { const d = d3(v, 0, pal, k * 3); if (d < bd) { bd = d; bk = k; } }
+    idx[i] = bk;
+    if (dither === 'fs') {
+      for (let j = 0; j < 3; j++) {
+        const e = (v[j] - pal[bk * 3 + j]) * strength;
+        if (x + 1 < W) err[(i + 1) * 3 + j] += e * 0.4375;
+        if (y + 1 < H) { if (x > 0) err[(i + W - 1) * 3 + j] += e * 0.1875; err[(i + W) * 3 + j] += e * 0.3125; if (x + 1 < W) err[(i + W + 1) * 3 + j] += e * 0.0625; }
+      }
+    }
+  }
+  const pbytes = new Uint8Array(64);
+  q.forEach((p, k) => { for (let c = 0; c < 4; c++) { const v = p[c * 3] | (p[c * 3 + 1] << 5) | (p[c * 3 + 2] << 10); pbytes[k * 8 + c * 2] = v & 255; pbytes[k * 8 + c * 2 + 1] = v >> 8; } });
+  return { idx, attr: assign, pbytes, pals };
+}
+
+/* ---------- audio hook (matches AUDIO_FORMAT.md / AUDIO_HOOK.md) ---------- */
+/* Kris's encodeAudio() output is one 4-bit sample per byte, length ticks*32, ticks = round(nframes/fps*256).
+ * packAudioForRom packs that into the standalone ROM stream: 16 bytes/tick, 1024 ticks per 16 KB bank.
+ * The current UI has no audio checkbox; pass null (or omit) and the ROM sets flag bit 0 = 0 and allocates no audio banks.
+ * When audio is present, the budget is 4096 packed bytes per second (16 * 256 Hz), not a per-frame pad. */
+function packAudioForRom(samples) {
+  if (!samples || !samples.length) return null;
+  if (samples.length % 32) throw new Error('audio length must be a multiple of 32 samples (one 256 Hz tick)');
+  const ticks = samples.length / 32;
+  const packed = new Uint8Array(ticks * 16);
+  for (let t = 0; t < ticks; t++)
+    for (let k = 0; k < 16; k++)
+      packed[t * 16 + k] = (samples[t * 32 + 2 * k] << 4) | samples[t * 32 + 2 * k + 1];
+  return { packed, ticks };
+}
+
+/* ---------- direct ROM: vendored player (bank 0) + clip data, header fixed here ---------- */
+function audioBanksNeeded(ticks) { return ticks ? Math.ceil(ticks / 1024) : 0; }
+
+function trimToRomCap(recs, ticks) {
+  // 4 MB = 256 banks of 16 KB. Bank 0 = player, bank 1 = header/index, then frames, then audio.
+  const roomFor = n => {
+    let banks = 2, fill = 16384;
+    for (let i = 0; i < n; i++) {
+      if (fill + recs[i].length > BANK) { banks++; fill = 0; }
+      fill += recs[i].length;
+    }
+    return banks + audioBanksNeeded(ticks) <= MAX_BANKS;
+  };
+  let n = recs.length;
+  if (roomFor(n)) return { recs, warn: '' };
+  while (n > 0 && !roomFor(n)) n -= (n % 2 === 0 ? 2 : 1);
+  return { recs: recs.slice(0, n), warn: ` WARNING: cart full (4 MB): trimmed to ${n} frames.` };
+}
+
+async function buildRom(recs, fps, audioSamples, color, title) {
+  const packed = packAudioForRom(audioSamples);
+  const ticks = packed ? packed.ticks : 0;
+  const fitted = trimToRomCap(recs, ticks);
+  recs = fitted.recs;
+  if (!recs.length) throw new Error('clip does not fit in a 4 MB cart');
+  const player = new Uint8Array(await (await fetch('rom/player.bin')).arrayBuffer());
+  if (player.length !== BANK) throw new Error('rom/player.bin missing or wrong size');
+  const banks = [player], hdr = new Uint8Array(BANK).fill(255);
+  if (32 + recs.length * 4 > BANK) throw new Error('too many frames for one ROM index (max 4088)');
+  banks.push(hdr);
+  let cur = null, fill = BANK; const index = [];
+  for (const r of recs) {
+    if (fill + r.length > BANK) { cur = new Uint8Array(BANK).fill(255); banks.push(cur); fill = 0; }
+    cur.set(r, fill); index.push([banks.length - 1, 0x4000 + fill]); fill += r.length;
+  }
+  let abank = 0;
+  if (packed) {
+    abank = banks.length;
+    for (let t = 0; t < ticks; t++) {
+      if (t % 1024 === 0) banks.push(new Uint8Array(BANK).fill(255));
+      banks[banks.length - 1].set(packed.packed.subarray(t * 16, t * 16 + 16), (t % 1024) * 16);
+    }
+  }
+  if (banks.length > MAX_BANKS) throw new Error(`clip needs ${banks.length} banks; the 4 MB cap is ${MAX_BANKS}. Use a shorter clip or fewer tiles.`);
+  const dv = new DataView(hdr.buffer);
+  hdr.set([71, 66, 86, 49], 0); dv.setUint16(4, recs.length, true);
+  dv.setUint32(6, Math.round(fps / DMG_HZ * 65536), true); dv.setUint32(10, Math.round(DMG_HZ / fps * 65536), true);
+  hdr[14] = (packed ? 1 : 0) | (color ? 2 : 0); hdr[15] = 0;
+  dv.setUint16(16, abank, true); dv.setUint16(18, 0x4000, true); dv.setUint32(20, ticks, true);
+  for (let i = 24; i < 32; i++) hdr[i] = 0;   // reserved for later audio/player fields
+  index.forEach(([b, p], i) => { dv.setUint16(32 + i * 4, b, true); dv.setUint16(34 + i * 4, p, true); });
+  let nb = 2; while (nb < banks.length) nb *= 2;
+  const rom = new Uint8Array(nb * BANK).fill(255);
+  banks.forEach((b, i) => rom.set(b, i * BANK));
+  const t = title.toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').slice(0, 11);
+  for (let i = 0; i < 11; i++) rom[0x134 + i] = i < t.length ? t.charCodeAt(i) : 0;
+  for (let i = 0x13F; i < 0x143; i++) rom[i] = 0;
+  rom[0x143] = color ? 0xC0 : 0x80;          // .gbc: CGB-only (0xC0). .gb: CGB-compatible (0x80), plays on every model.
+  rom[0x144] = 0x30; rom[0x145] = 0x30; rom[0x146] = 0; rom[0x147] = 0x19;   // MBC5
+  let sizeByte = 0, n = nb / 2; while (n > 1) { n >>= 1; sizeByte++; }
+  rom[0x148] = sizeByte; rom[0x149] = 0; rom[0x14A] = 1; rom[0x14B] = 0x33; rom[0x14C] = 0;
+  let x = 0; for (let i = 0x134; i <= 0x14C; i++) x = (x - rom[i] - 1) & 255;
+  rom[0x14D] = x;
+  let g = 0; for (let i = 0; i < rom.length; i++) if (i !== 0x14E && i !== 0x14F) g = (g + rom[i]) & 0xFFFF;
+  rom[0x14E] = g >> 8; rom[0x14F] = g & 255;
+  return { rom, recs, warn: fitted.warn, ticks, banks: banks.length, paddedBanks: nb };
+}
+
+async function colorRecs(res, nframes) {
+  const recs = []; let prev = null;
+  const n = nframes || res.rgb.length;
+  for (let i = 0; i < n; i++) {
+    const f = colorFrame(res.rgb[i], res.lv, prev, res.dither, 0.8); prev = f.pals;
+    const tiles = toTiles(f.idx), { uniq, map } = reduceTiles(tiles, res.budget, rng(1 + i));
+    const base = encode(uniq, map, i & 1), rec = new Uint8Array(base.length + 360 + 64);
+    rec.set(base, 0); rec.set(f.attr, base.length); rec.set(f.pbytes, base.length + 360);
+    recs.push(rec);
+    if (i % 3 === 0) { status(`Building colour ROM: frame ${i + 1}/${n}...`); await tick(); }
+  }
+  return recs;
+}
+
+async function downloadRom(color) {
+  if (!result) return;
+  const ext = color ? 'gbc' : 'gb';
+  $('dlgb').disabled = true; $('dlgbc').disabled = true;
+  try {
+    if (!result.roms[ext]) {
+      const t0 = performance.now();
+      const recs = color ? await colorRecs(result, result.recs.length) : result.recs;
+      const built = await buildRom(recs, result.fps, result.audio, color, result.name);
+      result.roms[ext] = built.rom;
+      window.gbvRom = Object.assign(window.gbvRom || {}, {
+        [ext]: { bytes: built.rom.length, dataBytes: built.recs.reduce((s, r) => s + r.length, 0),
+          frames: built.recs.length, banks: built.banks, paddedBanks: built.paddedBanks,
+          ticks: built.ticks, warn: built.warn, cgbFlag: color ? 0xC0 : 0x80,
+          ms: Math.round(performance.now() - t0) }
+      });
+      if (built.warn) { /* keep going; status below includes it */ }
+    }
+    const rom = result.roms[ext], st = window.gbvRom && window.gbvRom[ext];
+    const warn = (st && st.warn) || '';
+    status(`${ext.toUpperCase()} ROM ready: ${(rom.length / 1024).toFixed(0)} KB (MBC5, CGB flag 0x${(color ? 0xC0 : 0x80).toString(16).toUpperCase()}${result.audio ? ', with audio' : ''}).${warn}`);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rom], { type: 'application/octet-stream' })); a.download = `${result.name}.${ext}`;
+    document.body.appendChild(a); a.click(); a.remove();
+  } catch (e) { status('Error: ' + e.message); }
+  $('dlgb').disabled = false; $('dlgbc').disabled = false;
+}
+
 /* ---------- UI ---------- */
-$('file').onchange = () => { $('convert').disabled = !$('file').files.length; $('download').disabled = true; status($('file').files.length ? 'Ready. Press Convert.' : 'Pick a video file.'); };
+$('file').onchange = () => { $('convert').disabled = !$('file').files.length; $('download').disabled = true; $('dlgb').disabled = true; $('dlgbc').disabled = true; status($('file').files.length ? 'Ready. Press Convert.' : 'Pick a video file.'); };
 
 $('convert').onclick = async () => {
   const file = $('file').files[0]; if (!file) return;
   const start = Math.max(0, +$('start').value || 0), duration = Math.max(0.1, +$('duration').value || 10);
   const fps = Math.min(30, Math.max(1, +$('fps').value || 15)), dither = $('dither').value;
   const budget = Math.min(192, Math.max(16, Math.round(+$('budget').value || 192)));
-  $('convert').disabled = true; $('download').disabled = true; result = null;
+  $('convert').disabled = true; $('download').disabled = true; $('dlgb').disabled = true; $('dlgbc').disabled = true; result = null;
   if (previewTimer) clearInterval(previewTimer);
   $('thumbs').innerHTML = '';
   const t0 = performance.now();
   try {
     const frames = await decode(file, start, duration, fps);
-    if (frames.length === 1) frames.push(frames[0]);
-    if (frames.length % 2) frames.pop();                  // even count keeps the A/B buffers alternating on loop
-    levels(frames);
+    if (frames.length === 1) { frames.push(frames[0]); frames.rgb.push(frames.rgb[0]); }
+    if (frames.length % 2) { frames.pop(); frames.rgb.pop(); } // even count keeps the A/B buffers alternating on loop
+    const lv = levels(frames);
     const rand = rng(1), recs = [], images = [], ntiles = [];
     let banks = BASE_BANKS + 1, fill = 0, warn = '';
     for (let i = 0; i < frames.length; i++) {
@@ -252,12 +459,12 @@ $('convert').onclick = async () => {
     const { blob, chunks } = await buildZip(name, recs, firstPng, { fps, budget, dither });
     const bytes = recs.reduce((s, r) => s + r.length, 0), estBanks = BASE_BANKS + chunks + 1;
     const romKb = Math.pow(2, Math.ceil(Math.log2(Math.max(estBanks, 2)))) * 16;
-    result = { blob, name, frames: recs.length, maxTiles: Math.max(...ntiles), avgTiles: ntiles.reduce((a, b) => a + b, 0) / ntiles.length, bytes, romKb };
+    result = { blob, name, recs, fps, dither, budget, lv, rgb: frames.rgb.slice(0, recs.length), audio: null, roms: {}, frames: recs.length, maxTiles: Math.max(...ntiles), avgTiles: ntiles.reduce((a, b) => a + b, 0) / ntiles.length, bytes, romKb };
     window.gbvResult = { name, frames: recs.length, fps, seconds: recs.length / fps, maxTiles: result.maxTiles,
       avgTiles: result.avgTiles, videoBytes: bytes, estRomKb: romKb, zipBytes: blob.size, ms: Math.round(performance.now() - t0) };
     status(`Done: ${recs.length} frames (${(recs.length / fps).toFixed(1)} s at ${fps} fps), up to ${result.maxTiles} tiles/frame, ` +
       `estimated ROM ${romKb} KB, zip ${(blob.size / 1024).toFixed(0)} KB.${warn}`);
-    $('download').disabled = false;
+    $('download').disabled = false; $('dlgb').disabled = false; $('dlgbc').disabled = false;
     const pctx = $('preview').getContext('2d'); let k = 0;
     previewTimer = setInterval(() => { pctx.putImageData(images[k], 0, 0); k = (k + 1) % images.length; }, 1000 / fps);
     for (let i = 0; i < images.length; i += Math.max(1, Math.floor(images.length / 12))) {
@@ -275,3 +482,5 @@ $('download').onclick = () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(result.blob); a.download = result.name + '.zip';
   document.body.appendChild(a); a.click(); a.remove();
 };
+$('dlgb').onclick = () => downloadRom(false);
+$('dlgbc').onclick = () => downloadRom(true);
