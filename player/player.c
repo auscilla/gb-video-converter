@@ -305,13 +305,21 @@ static void tim(void) {
     a_left--;
     rB0 = (uint8_t)a_bank; rB1 = (uint8_t)(a_bank >> 8);
     p = (const uint8_t *)a_ptr;
+    /* 256 Hz buzz fix: while the wave channel is off for the reload, binjgb (GB Studio Play) and a disabled channel on
+     * hardware output 0 instead of the wave's average level 8 (samples are encoded around 8): a 256 Hz pulse train.
+     * The noise channel, held at a constant 8 (see init), is swapped in for exactly that gap. */
+    NR44_REG = 0x80;                                   /* retrigger: LFSR reset, never clocked (shift 15) */
+    NR51_REG = 0x88;
     NR30_REG = 0;
     {
         volatile uint8_t *w = (volatile uint8_t *)0xFF30;
         w[0] = p[0]; w[1] = p[1]; w[2] = p[2]; w[3] = p[3]; w[4] = p[4]; w[5] = p[5]; w[6] = p[6]; w[7] = p[7];
         w[8] = p[8]; w[9] = p[9]; w[10] = p[10]; w[11] = p[11]; w[12] = p[12]; w[13] = p[13]; w[14] = p[14]; w[15] = p[15];
     }
-    NR30_REG = 0x80; NR31_REG = 0xFE; NR32_REG = 0x20; NR33_REG = 0x00; NR34_REG = 0xC7;
+    NR30_REG = 0x80; NR32_REG = 0x20; NR33_REG = 0x00; NR34_REG = 0x87;   /* length counter off: a late tick
+                                                       * must not let the channel time out to 0 */
+    NR51_REG = 0xCC;                                   /* wave back in; filler out a few cycles later (the wave */
+    NR51_REG = 0x44;                                   /* channel restarts slightly after the trigger write) */
     p += 16;
     if ((uint16_t)p == 0x8000u) { p = (const uint8_t *)0x4000; a_bank++; }
     a_ptr = p;
@@ -372,6 +380,11 @@ void main(void) {
     }
     BGP_REG = 0xE4; SCX_REG = 0; SCY_REG = 0;
     NR52_REG = 0x80; NR50_REG = 0x77; NR51_REG = 0x44;
+    /* noise channel as a constant level-8 filler: a few fast clocks first so mGBA's held sample is 1 x volume, then
+     * clock shift 15 (never clocked in binjgb / on hardware; retriggered every tick so mGBA never clocks it either) */
+    NR41_REG = 0x00; NR42_REG = 0x80; NR43_REG = 0x00; NR44_REG = 0x80;
+    __asm__("nop\n nop\n nop\n nop\n nop\n nop\n nop\n nop");
+    NR43_REG = 0xF0; NR44_REG = 0x80;
     if (fast) { TMA_REG = 0xE0; TAC_REG = 0x04; }   /* double speed: 8192 Hz / 32 = 256 Hz */
     else { TMA_REG = 0xF0; TAC_REG = 0x04; }        /* 4096 Hz / 16 = 256 Hz */
     LCDC_REG = LCDCF_ON | LCDCF_BGON;  /* 8800 tiles, map 9800 = buffer A */

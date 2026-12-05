@@ -61,10 +61,14 @@ async function decodeAudio(file, start, seconds) {
 }
 
 function encodeAudio(pcm, ticks) {
-  // normalise to the 99.9th percentile peak, then 4-bit unsigned (8 = silence)
+  // remove DC first (1-pole high-pass, ~20 Hz at 8192 Hz) and centre on 8 (1..15), so the stream averages exactly 8,
+  // the level the zip's noise-channel filler holds while the wave channel is reloaded each tick (256 Hz buzz fix)
+  { const k = Math.exp(-2 * Math.PI * 20 / 8192); let px = 0, py = 0; const f = new Float32Array(pcm.length);
+    for (let i = 0; i < pcm.length; i++) { py = k * (py + pcm[i] - px); px = pcm[i]; f[i] = py; } pcm = f; }
+  // normalise to the 99.9th percentile peak, then 4-bit unsigned, 8 = silence
   const a = Array.from(pcm, Math.abs).sort((x, y) => x - y), peak = Math.max(1e-4, a[Math.floor(a.length * 0.999)] || 0);
   const s = new Uint8Array(ticks * 32).fill(8);
-  for (let i = 0; i < s.length && i < pcm.length; i++) s[i] = Math.max(0, Math.min(15, Math.round(7.5 + 7.5 * pcm[i] / peak)));
+  for (let i = 0; i < s.length && i < pcm.length; i++) s[i] = Math.max(0, Math.min(15, Math.round(8 + 7 * pcm[i] / peak)));
   return s;   // one 4-bit sample per byte
 }
 
@@ -480,11 +484,103 @@ async function downloadRom(color) {
   $('dlgb').disabled = false; $('dlgbc').disabled = false;
 }
 
+
+/* ---------- duration autofill / 62 s cap (self-contained; hook-ins are in the UI handlers below) ---------- */
+const DURATION_CAP = 62;
+let videoLength = null;   // seconds from the hidden <video> metadata, or null
+
+function floorTenth(s) { return Math.floor(s * 10 + 1e-9) / 10; }
+function fmtSec(s) { const t = Math.round(s * 10) / 10; return Number.isInteger(t) ? String(t) : t.toFixed(1); }
+function writeNum(id, v) {
+  const t = floorTenth(v);
+  const s = Number.isInteger(t) ? String(t) : t.toFixed(1);
+  if ($(id).value !== s) $(id).value = s;
+}
+
+function setDurationNotice(show) {
+  const el = $('durNotice');
+  if (!el) return;
+  if (show && videoLength != null) {
+    el.hidden = false;
+    el.textContent = `This video is ${fmtSec(videoLength)} s long; the duration has been capped at 62 s.`;
+  } else {
+    el.hidden = true;
+    el.textContent = '';
+  }
+}
+
+function applyDurationClamp(resetDuration) {
+  if (videoLength == null || !isFinite(videoLength) || videoLength <= 0) { setDurationNotice(false); return; }
+  const len = videoLength;
+  let start = Math.max(0, +$('start').value || 0);
+  let typedDur = +$('duration').value;
+  if (!isFinite(typedDur)) typedDur = 10;
+  const typedOverCap = typedDur > DURATION_CAP;
+  if (start >= len) start = len > 0.1 ? floorTenth(len - 0.1) : 0;
+  const remaining = Math.max(0, len - start);
+  let allowed = Math.min(DURATION_CAP, remaining);
+  if (allowed >= 0.1) allowed = floorTenth(allowed);
+  else if (allowed <= 0) allowed = 0.1;
+  let duration = resetDuration ? allowed : typedDur;
+  if (duration > allowed) duration = allowed;
+  if (duration < 0.1 && remaining >= 0.1) duration = 0.1;
+  writeNum('start', start);
+  writeNum('duration', duration);
+  setDurationNotice(remaining > DURATION_CAP || (typedOverCap && duration === DURATION_CAP));
+  window.gbvDuration = { length: videoLength, start: +$('start').value, duration: +$('duration').value, cap: DURATION_CAP, notice: $('durNotice').hidden ? '' : $('durNotice').textContent };
+}
+
+async function readVideoLength(file) {
+  const video = document.createElement('video');
+  video.muted = true; video.preload = 'metadata'; video.playsInline = true; video.hidden = true;
+  document.body.appendChild(video);
+  const url = URL.createObjectURL(file);
+  video.src = url;
+  try {
+    await new Promise((res, rej) => {
+      video.onloadedmetadata = res;
+      video.onerror = () => rej(new Error('Could not read the video length.'));
+    });
+    const d = video.duration;
+    return (isFinite(d) && d > 0) ? d : null;
+  } finally {
+    URL.revokeObjectURL(url);
+    video.removeAttribute('src');
+    video.load();
+    video.remove();
+  }
+}
+
+async function onVideoFileChosen(file) {
+  videoLength = null;
+  setDurationNotice(false);
+  if (!file) return;
+  try { videoLength = await readVideoLength(file); }
+  catch (e) { videoLength = null; return; }
+  applyDurationClamp(true);
+}
+
+function onStartOrDurationInput() {
+  if (videoLength == null) return;
+  applyDurationClamp(false);
+}
+
 /* ---------- UI ---------- */
-$('file').onchange = () => { $('convert').disabled = !$('file').files.length; $('download').disabled = true; $('dlgb').disabled = true; $('dlgbc').disabled = true; status($('file').files.length ? 'Ready. Press Convert.' : 'Pick a video file.'); };
+$('file').onchange = async () => {
+  const has = !!$('file').files.length;
+  $('convert').disabled = !has; $('download').disabled = true; $('dlgb').disabled = true; $('dlgbc').disabled = true;
+  if (!has) { videoLength = null; setDurationNotice(false); status('Pick a video file.'); return; }
+  status('Ready. Press Convert.');
+  await onVideoFileChosen($('file').files[0]);
+};
+$('start').addEventListener('input', onStartOrDurationInput);
+$('start').addEventListener('change', onStartOrDurationInput);
+$('duration').addEventListener('input', onStartOrDurationInput);
+$('duration').addEventListener('change', onStartOrDurationInput);
 
 $('convert').onclick = async () => {
   const file = $('file').files[0]; if (!file) return;
+  if (videoLength != null) applyDurationClamp(false);
   const start = Math.max(0, +$('start').value || 0), duration = Math.max(0.1, +$('duration').value || 10);
   const fps = Math.min(30, Math.max(1, +$('fps').value || 15)), dither = $('dither').value;
   const budget = Math.min(192, Math.max(16, Math.round(+$('budget').value || 192)));
