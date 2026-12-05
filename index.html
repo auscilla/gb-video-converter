@@ -12,6 +12,8 @@
  label { display: inline-block; margin: 6px 14px 6px 0; }
  input[type=number] { width: 80px; }
  button { font-size: 1em; padding: 6px 14px; margin-right: 8px; margin-top: 4px; }
+ #cost { margin: 0 0 10px; font-weight: bold; }
+ label.audio { background: #e4f0ff; padding: 4px 8px; border-radius: 4px; }
  #status { margin: 10px 0; min-height: 1.4em; }
  #preview { image-rendering: pixelated; width: 320px; height: 288px; background: #e0f8d0; border: 1px solid #889; }
  #thumbs canvas { image-rendering: pixelated; width: 80px; height: 72px; margin: 2px; border: 1px solid #ccc; }
@@ -30,22 +32,25 @@ Everything runs in your browser; nothing is uploaded.</p>
  <label>Duration (s) <input type="number" id="duration" value="10" min="0.1" step="0.1"></label>
  <label>FPS <input type="number" id="fps" value="15" min="1" max="30" step="1"></label><br>
  <label>Dither <select id="dither"><option value="ordered">ordered</option><option value="fs">Floyd-Steinberg</option><option value="none">none</option></select></label>
- <label>Tiles per frame <input type="number" id="budget" value="192" min="16" max="192" step="1"></label>
+ <label>Tiles per frame <input type="number" id="budget" value="192" min="16" max="192" step="1"></label><br>
+ <label class="audio"><input type="checkbox" id="audio"> <b>Include audio</b> (soundtrack as 4-bit, 8192 Hz on the wave channel; adds about 4.5 KB per second; in the zip and both ROMs)</label>
 </fieldset>
 <button id="convert" disabled>Convert</button>
 <button id="download" disabled>Download GB Studio project (.zip)</button>
 <button id="dlgb" disabled>Download .gb ROM</button>
 <button id="dlgbc" disabled>Download .gbc ROM (colour)</button>
 <div id="status">Pick a video file.</div>
+<div id="cost"></div>
 <canvas id="preview" width="160" height="144"></canvas>
 <div id="thumbs"></div>
-<p><small>192 tiles plays at about 15 fps; 128 tiles at about 20 fps. A 4 MB cart holds about 67 s at 192 tiles/15 fps.
-The zip is a GB Studio project (no ROM): unzip it, open the <code>.gbsproj</code> in GB Studio 4.3.2 and press Play or Export.
-This build of the project zip has no audio (same as the v1 converter).<br>
-The .gb and .gbc buttons build a ready-to-run MBC5 ROM in the browser (a small prebuilt player plus your frames; header and checksums fixed, size padded to a power of two).
+<p><small>192 tiles plays at about 15 fps; 128 tiles at about 20 fps. A 4 MB cart holds about 67 s at 192 tiles/15 fps without audio, a bit less with audio
+(the clip is trimmed with a warning if it does not fit). Audio is optional: mono, 4-bit, 8192 Hz on the wave channel, so it sounds like a lo-fi Game Boy sample
+(with a faint 256 Hz buzz) and starts with the first frame every loop. In the zip it plays through GB Studio's sound-effect player (no GB Studio music at the same time).
+The zip is a GB Studio project (no ROM): unzip it, open the <code>.gbsproj</code> in GB Studio 4.3.2 and press Play or Export. In GB Studio's Play window, click once
+in the game window so the browser allows sound.<br>
+The .gb and .gbc buttons build a ready-to-run MBC5 ROM in the browser (a small prebuilt player plus your frames and audio; header and checksums fixed, size padded to a power of two).
 The .gb is 4-shade grey on every model (CGB flag 0x80, compatible). The .gbc picks 8 palettes of 4 colours for each frame and gives every 8&times;8 tile the best one (the GBC limit); it is CGB-only (flag 0xC0) and shows colour on a Game Boy Color or GBA.
-Both play the same clip at the same rate as the project and loop forever. If the cart would exceed 4 MB, frames are trimmed with a warning.
-An audio hook is reserved in the ROM header and player (see AUDIO_HOOK.md) so a later drop-in can add 8192 Hz 4-bit wave-channel audio.</small></p>
+Both play the same clip at the same rate as the project and loop forever. If the cart would exceed 4 MB, frames are trimmed with a warning.</small></p>
 <script src="vendor/jszip.min.js"></script>
 <script src="app.js"></script>
 </body>
