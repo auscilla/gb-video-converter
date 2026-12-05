@@ -1,0 +1,6 @@
+{
+  "version": "4.3.0-e1",
+  "sceneTypes": [
+    {"key": "GBVIDEO", "label": "Video player (gb-video)", "files": ["include/states/gbvideo.h", "src/states/gbvideo.c"]}
+  ]
+}
